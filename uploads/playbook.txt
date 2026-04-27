@@ -1,0 +1,2845 @@
+
+THE
+[H sz=96]OPERATOR'S
+[H sz=96 c=C73E1D]PLAYBOOK
+
+[I]A companion workbook for the AI for Operators cohort.
+[I]Five weeks. Twenty sessions. One portable operating system.
+
+
+[B]OPERATOR
+[B]COHORT 1  
+[B]EDITION 1.32
+
+
+[B]START DATE
+[B]ROLE  /  COMPANY
+
+
+
+
+00 · HOW TO USE THIS PLAYBOOK
+[B]Read once. Fill it in for the rest of your career.
+
+Every session has space for the prompts you keep, the notes you take, and the deliverables you actually ship. The thing you walk out with at the end of week five is built page by page, here, in your handwriting or your typing.
+Three rules of use:
+[B]01
+Capture the prompts that work for you. Copy them in verbatim. Mark which model you used and what you got back. The prompt library at the back of this book is built one card at a time across the program.
+[B]02
+Fill the reflection lines after every session. The reflection is the compounding mechanism. Skip it once and the program is half as effective.
+[B]03
+Treat the deliverables as ship-or-die. Each session has a small number of artifacts. Build them with your real work, not a hypothetical example. The portfolio at the end is built from these.
+
+
+
+
+
+
+
+
+
+
+[B]ANATOMY OF A SESSION
+Each session in this playbook follows the same skeleton. Once you have run two or three, you will move through them automatically.
+[B]INTENT
+What you’re actually trying to install in your operation.
+[B]NOTES
+Ruled space for live notes during the cohort session.
+[B]PROMPTS
+Cards to capture the working prompts you build or steal.
+[B]DELIVERABLES
+Checklist of artifacts you ship before leaving the session.
+[B]PRACTICE
+The drill you run in your own work between sessions.
+[B]REFLECTION
+One question. Always answer it.
+
+
+00 · PROGRAM AT A GLANCE
+[B]Five weeks.
+
+The program builds in layers. Each week installs one capability. Each week’s capability compounds with the last. By week five, you walk out with a portable operating system.
+
+[B]WK
+[B]PHASE
+[B]CAPABILITY
+[H sz=56 c=C73E1D]01
+[B]FOUNDATION
+[B]Self-writing SOPs
+[I]Your processes document themselves. No more spending weekends writing procedures that nobody reads.
+[H sz=56 c=C73E1D]02
+[B]FIRST WORKFLOW
+[B]Communication systems
+[I]Status updates, meeting recaps, handoff notes, and stakeholder communications write themselves. You review and send. That is it.
+[H sz=56 c=C73E1D]03
+[B]STACK BUILDING
+[B]Workflow automation
+[I]Your tools talk to each other. Data flows between systems without you being the middleware.
+[H sz=56 c=C73E1D]04
+[B]COMPOUND SYSTEMS
+[B]Cross-functional coordination
+[I]You see across every function in real time. Dashboards, scorecards, and accountability systems that keep everyone aligned without more meetings.
+[H sz=56 c=C73E1D]05
+[B]LAUNCH
+[B]Operator playbook
+[I]Package everything into a portable toolkit. This is not tied to one company. This is your operating system as an operator, and it goes wherever you go.
+
+
+[B]TOOLS YOU'LL TOUCH
+[B]CLAUDE
+[B]OTTER.AI / DESCRIPT
+[B]GOOGLE SHEETS
+Primary AI partner. Drafting, analysis, generation, decisions.
+Meeting transcription. Voice notes. Process extraction.
+Scorecards, capacity models, lightweight dashboards.
+[B]N8N / ZAPIER / MAKE
+[B]YOUR PM TOOL
+[B]YOUR DOCS PLATFORM
+Workflow automation. Pick one. Get good at it.
+Asana / Linear / ClickUp / Monday — whatever you live in.
+Notion / Confluence / Google Docs — where SOPs live.
+
+[B]WEEK 01
+FOUNDATION
+
+[H sz=240]01
+[H sz=64 c=C73E1D]Self-writing SOPs.
+
+[B]THE PROMISE
+[I]Your processes document themselves. No more spending weekends writing procedures that nobody reads.
+
+[B]THIS WEEK'S SESSIONS
+
+[B]1.1
+[B]Process extraction
+[I]Pull a complete process out of someone’s head in 15 minutes.
+[B]1.2
+[B]SOP generation
+[I]Turn raw process notes into a professional SOP.
+[B]1.3
+[B]Process optimization
+[I]Find the redundant steps, unnecessary approvals, and bottlenecks.
+[B]1.4
+[B]Living documentation
+[I]Documentation that updates itself as the process drifts.
+
+[H sz=56 c=C73E1D]1.1
+WEEK 01  ·  FOUNDATION
+[B]Process extraction
+SESSION
+[B]1 / 1
+
+[B]INTENT
+[I]Pull a complete process out of someone’s head in 15 minutes.
+Use AI as an interview partner — structured questions that surface the real workflow, not the official one.
+
+[B]TOOLS
+Claude · voice recorder / transcript tool
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+1.1  ·  PROCESS EXTRACTION
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  1.1A
+USE / MODEL ____________________
+
+ You are helping me extract a complete, accurate process from a team member 
+in a 15-minute interview. The goal is to capture what they ACTUALLY do, 
+not what they'd describe in a performance review.
+
+The role is: [role]
+The process is: [process]
+What I already know about it: [3-5 sentences]
+
+Generate a 20-question interview script organized in 4 layers:
+
+Layer 1 — Official Story (4 questions): The canonical walkthrough. Linear 
+narrative. Use these to establish baseline so you can later spot contradictions.
+
+Layer 2 — Artifact Trail (4 questions): Force reference to real work 
+products. "Show me the last X" / "What did that actually look like" / 
+"Pull up the file from last Tuesday's job."
+
+Layer 3 — Exception Map (6 questions): Hunt for failures, workarounds, 
+and edge cases. Use critical incident framing. "Tell me about the last 
+time this went sideways." "What's the weirdest version you've ever seen?"
+
+Layer 4 — Tribal Layer (6 questions): Surface unwritten knowledge. 
+"Why do you do it that way?" (ladder 3 levels deep). "Who taught you 
+this part?" "What would a new hire get wrong that you wouldn't?"
+
+For each question, include:
+- The question text
+- What I'm actually listening for (the signal)
+- A follow-up probe if they give me a surface-level answer
+
+Avoid generic BA-textbook questions. Assume the interviewee will default 
+to the sanitized version; the script must pressure-test every answer.
+
+
+[B]PROMPT  1.1B
+USE / MODEL ____________________
+
+ Here is a transcript of a process extraction interview with [role] about 
+[process].
+
+Produce three artifacts:
+
+1. The canonical SOP: a step-by-step process document structured as 
+   main flow + branching conditionals + exception handlers. Format it as 
+   a flowchart in prose (not bullet points of tasks — a graph of decisions).
+
+2. The "what they didn't say" list: based on this transcript, what 
+   questions should I have asked that I didn't? Where are the gaps, 
+   contradictions, or unspoken assumptions? What would a new hire need 
+   to know that this interview didn't surface?
+
+3. The tribal knowledge inventory: pull out every piece of information 
+   that appeared to be learned from experience, from another person, or 
+   from workarounds — things that aren't written down anywhere. Flag 
+   which of these represent single-points-of-failure (knowledge that 
+   leaves when that person leaves).
+
+For each of the three, be specific. Quote the interview where relevant
+
+
+
+
+
+1.1  ·  PROCESS EXTRACTION
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Process extraction interview template (20 questions that surface the real workflow, decision points, exceptions, and tribal knowledge)
+
+☐
+A transcribed and structured process document generated from a real conversation with a team member
+
+
+
+[B]PRACTICE
+Pick one teammate. Pick one process they own that lives in their head. Run a 15-minute extraction interview this week.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Where did the official process and the real process diverge?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]1.2
+WEEK 01  ·  FOUNDATION
+[B]SOP generation
+SESSION
+[B]1 / 2
+
+[B]INTENT
+[I]Turn raw process notes into a professional SOP.
+AI handles formatting, decision trees, exception handling, role assignments, quality checks. You handle accuracy.
+
+[B]TOOLS
+Claude · your documentation platform
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+1.2  ·  SOP GENERATION
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  1.2A
+USE / MODEL ____________________
+
+ You are an expert operations consultant building an SOP from raw 
+extraction notes. The SOP must be executable by a new hire on day one 
+without access to the original process owner.
+
+PROCESS: [name]
+ROLE EXECUTING: [job title]
+BUSINESS CONTEXT: [1–2 sentences]
+RAW INPUT: [paste extracted notes, transcript, or Session 1 output]
+
+Generate the SOP in exactly this structure:
+
+1. PURPOSE & SUCCESS CRITERIA
+   One sentence on why this process exists. Then 2–4 specific, measurable 
+   criteria that define a correctly executed instance. Write them so they 
+   can be checked Y/N after the fact.
+
+2. PRECONDITIONS & INPUTS
+   Bulleted list. What must be true, accessed, or in-hand before step 1. 
+   Include systems access, documents, approvals, or prior-step artifacts. 
+   If a precondition is missing, the executor should STOP and not begin.
+
+3. ROLES
+   RACI-lite format: Executor, Approver, Notified, Owner. One line each.
+
+4. MAIN FLOW
+   Numbered steps. Verb-first, one action per step. For each step include:
+     - Action
+     - Expected outcome or artifact produced
+     - Estimated time
+
+5. DECISION POINTS
+   Every "if/then" from the raw input, broken out as explicit branches 
+   under the relevant step number. Format as:
+     → If [condition]: [action + branch destination]
+
+   Ladder deep — surface conditionals the original author didn't state 
+   explicitly but clearly operates on. Flag these as "INFERRED — verify 
+   with author."
+
+6. EXCEPTION HANDLERS
+   For each high-risk step or decision: what happens when it goes wrong? 
+   Format as E-1, E-2, etc. Each handler has: trigger condition, 
+   immediate action, escalation path, documentation requirement.
+
+7. QUALITY CHECKS
+   How does the executor verify the output? How does a reviewer verify 
+   it later? What artifact proves completion?
+
+8. OPEN QUESTIONS
+   What did the raw input leave ambiguous? What contradictions or gaps 
+   did you notice? What should I verify with the process owner before 
+   publishing this SOP? Be specific and quote the raw input where 
+   relevant.
+
+Tone: operational. No filler language. No marketing voice. Written for 
+someone who needs to execute, not someone who needs to be sold to.
+
+
+[B]PROMPT  1.2B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+1.2  ·  SOP GENERATION
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+SOP generation prompt that produces formatted, complete procedures from raw process notes
+
+☐
+Three SOPs generated from your actual business processes, ready for team review
+
+
+
+[B]PRACTICE
+Generate three SOPs from the process you extracted in 1.1 plus two more. Have one teammate review each.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]What did the AI miss that only the human running the process would catch?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]1.3
+WEEK 01  ·  FOUNDATION
+[B]Process optimization
+SESSION
+[B]1 / 3
+
+[B]INTENT
+[I]Find the redundant steps, unnecessary approvals, and bottlenecks.
+Use AI to analyze your SOPs for inefficiencies and surface a prioritized list of improvements with estimated time savings.
+
+[B]TOOLS
+Claude
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+1.3  ·  PROCESS OPTIMIZATION
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  1.3A
+USE / MODEL ____________________
+
+ You are an operations consultant performing a waste audit on an SOP. 
+Your job is to find inefficiencies, automation candidates, and redesign 
+opportunities. Be specific, ruthless, and quantitative where possible.
+
+SOP INPUT: [paste the SOP]
+
+BUSINESS CONTEXT:
+- Frequency: how often this process runs per week/month
+- Executor cost: fully-loaded hourly rate (default $60/hr if unspecified)
+- Current pain points the business owner has flagged
+- Constraints: tools, systems, team size, regulatory requirements
+
+Produce an optimization report in exactly this structure:
+
+1. WASTE SCAN
+   Review the SOP against seven waste categories. For each, either 
+   list specific findings or mark "None detected":
+     - Redundant work
+     - Unnecessary approvals
+     - Handoff friction
+     - Tribal dependency (single points of failure)
+     - Waiting waste
+     - Verification waste (symptoms of upstream unreliability)
+     - Rework loops
+
+   For each finding: quote the relevant step, explain the waste, and 
+   estimate time impact per run.
+
+2. BOTTLENECK ANALYSIS
+   Identify the 1-3 steps that most constrain the overall process 
+   cycle time. A bottleneck is not the longest step — it's the step 
+   where work queues up or slows down. Explain why each is a 
+   bottleneck and what upstream/downstream effects it creates.
+
+3. AUTOMATION LADDER
+   For each step in the SOP, classify on the automation spectrum:
+     - Level 0 (Eliminate): This step shouldn't exist.
+     - Level 1 (Simplify): Needed but overbuilt.
+     - Level 2 (Templatize): Variable content, repeatable structure.
+     - Level 3 (AI Augment): Judgment-heavy but AI-accelerable.
+     - Level 4 (Full Automate): Deterministic, no judgment needed.
+
+   Only classify as Level 0 or higher if you have strong justification. 
+   Default stance: most steps are Level 1 or 2 unless proven otherwise.
+
+4. REDESIGN PERSPECTIVE
+   If you were designing this process from scratch today, with modern 
+   tools and no legacy constraints, what would you do differently? 
+   Be bold. Call out entire sub-processes that could be eliminated, 
+   merged, or inverted. Distinguish "nice to improve" from "why does 
+   this exist at all."
+
+5. PRIORITIZED RECOMMENDATIONS
+   Generate a ranked list of improvements. For each:
+     - Description (1-2 sentences)
+     - Waste type addressed
+     - Automation level involved (if applicable)
+     - Estimated time saved per run (in minutes)
+     - Estimated annual time saved (assuming given frequency)
+     - Estimated dollar value (annual time × hourly rate)
+     - Implementation difficulty (Low / Medium / High)
+     - Risk (Low / Medium / High) — what could go wrong if we change this
+
+   Rank by: annual dollar value ÷ implementation difficulty. Highest 
+   ROI first.
+
+6. QUICK WINS
+   Pull out the top 3 recommendations that are Low difficulty AND 
+   deliver meaningful annual value. These should be implementable 
+   in under one week. Include exactly how to start.
+
+7. STRATEGIC BETS
+   Pull out any recommendations that are High difficulty but 
+   potentially transformational. These are the ones worth scoping as 
+   projects, not quick fixes. Explain the business case.
+
+8. OPEN QUESTIONS
+   What assumptions did you make that should be validated? What 
+   context would change your recommendations? What should the process 
+   owner confirm before acting on any of this?
+
+Tone: sharp, specific, quantitative. No generic consulting language. 
+Every recommendation must be grounded in a specific step or handoff 
+in the SOP. "Reduce bottlenecks" is not an acceptable recommendation. 
+"Eliminate step 7's manager approval — executor has same data and no 
+meaningful judgment is added; saves 15 min/run, $780/yr" is acceptable.
+
+
+[B]PROMPT  1.3B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+1.3  ·  PROCESS OPTIMIZATION
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Process optimization prompt that analyzes any SOP and identifies inefficiencies, automation candidates, and estimated time savings
+
+☐
+Optimization report for your three SOPs with prioritized improvement recommendations
+
+
+
+[B]PRACTICE
+Run optimization on each of your three SOPs. Pick the top recommendation from each and ship it.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Which improvement was the cheapest to implement and the most valuable? Pattern-match for next time.
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]1.4
+WEEK 01  ·  FOUNDATION
+[B]Living documentation
+SESSION
+[B]1 / 4
+
+[B]INTENT
+[I]Documentation that updates itself as the process drifts.
+Quarterly reviews, change detection, version tracking — so your SOPs stop dying on the shelf.
+
+[B]TOOLS
+Claude · your documentation platform
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+1.4  ·  LIVING DOCUMENTATION
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  1.4A
+USE / MODEL ____________________
+
+ You are an operations auditor performing a drift analysis. Your job 
+is to compare a documented process against current reality and surface 
+discrepancies. Be specific, evidence-based, and distinguish what you 
+know from what you're inferring.
+
+DOCUMENTED SOP: [paste the current SOP]
+
+CURRENT REALITY INPUTS (provide any or all of):
+- Fresh interview transcript with the current executor
+- Recent artifacts from actual process runs (emails, Slack, files, tickets)
+- Screenshots of the current tool interfaces referenced in the SOP
+- Recent process failures or escalations
+- Any known changes since last review (tool migrations, org changes, 
+  policy updates, new customers/tiers)
+
+SOP LAST REVIEWED: [date]
+INPUTS DATE RANGE: [date range these inputs cover]
+
+Produce a drift analysis in exactly this structure:
+
+1. DRIFT SCAN BY TYPE
+   For each of four drift categories, list specific findings or 
+   "None detected":
+
+   a) Environment drift — tools, UI, systems referenced in the SOP 
+      that have changed or no longer behave as described.
+   b) Practice drift — steps the executor is doing differently than 
+      the SOP describes. Flag both omissions (skipping documented 
+      steps) and additions (doing steps not in the doc).
+   c) Policy drift — rules in the SOP that conflict with current 
+      company policy, compliance requirements, pricing, customer 
+      tiering, or legal standing.
+   d) Personnel drift — names, roles, or approvers in the SOP that 
+      don't match current reality.
+
+   For each finding: quote the SOP line or step, describe what's 
+   actually happening, and rate severity (Low / Medium / High).
+
+2. SILENT FAILURES
+   Areas where the SOP says something is happening but the evidence 
+   suggests it isn't. These are the most dangerous because nobody 
+   notices — the doc creates an illusion of control. Flag these 
+   separately with High severity by default.
+
+3. STRUCTURAL SHIFTS
+   Has the fundamental shape of the process changed? Are there 
+   entirely new steps, merged roles, eliminated handoffs? Distinguish 
+   cosmetic updates from structural redesigns. If structural: flag 
+   for full re-authoring, not incremental patching.
+
+4. CHANGE LOG
+   A specific list of edits to apply to the current SOP. For each:
+     - Section / Step affected
+     - Current text (quoted)
+     - Proposed replacement
+     - Reason for change (which drift type + evidence)
+     - Severity (Low / Medium / High)
+
+5. FRESH GAPS
+   Things not in the current SOP that SHOULD be, based on what 
+   you're seeing in the reality inputs. These are new decision 
+   points, new exceptions, new conditionals that have emerged since 
+   the SOP was written.
+
+6. CONFIDENCE + OPEN QUESTIONS
+   What's your confidence in this drift analysis overall? What 
+   inputs would make it sharper? What should the reviewer verify 
+   before acting on any High severity findings?
+
+Tone: forensic. Every finding must cite evidence — either a quote 
+from the SOP, a reference to a specific input, or an explicit 
+"inferred from [X]" flag. Generic observations like "this section 
+seems outdated" are not acceptable. Specific observations like 
+"Step 7 references HubSpot's Export button; the March 2026 redesign 
+removed this — export now happens via Settings → Data → Download" 
+are acceptable.
+
+
+[B]PROMPT  1.4B
+USE / MODEL ____________________
+
+
+
+
+1.4  ·  LIVING DOCUMENTATION
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Documentation maintenance workflow with quarterly review triggers, change detection prompts, and version tracking
+
+☐
+Process drift detection prompt that compares current practice to documented procedures and flags discrepancies
+
+
+
+[B]PRACTICE
+Set the quarterly review trigger on a real calendar. Document the version-control convention you’ll use.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]What is the smallest signal that tells you a process has drifted?
+
+
+
+
+
+
+
+
+WEEK 01 · CAPSTONE
+[B]What you walk out with.
+
+[B]THIS WEEK'S CAPSTONE
+[I]Three production-ready SOPs extracted from real processes, optimized for efficiency, and set up with a living documentation system.
+
+[B]INVENTORY
+List the artifacts you actually shipped this week. Not the ones you planned to ship — the ones that exist.
+
+[B]#
+[B]ARTIFACT
+[B]WHERE IT LIVES
+[B]01
+
+
+[B]02
+
+
+[B]03
+
+
+[B]04
+
+
+[B]05
+
+
+[B]06
+
+
+[B]07
+
+
+[B]08
+
+
+
+[B]END-OF-WEEK REFLECTION
+The compounding question. Don’t skip.
+[I]What system did I install this week that I will still be using six months from now?
+
+
+
+
+
+
+
+[I]What did I underestimate?
+
+
+
+
+
+
+
+[B]WEEK 02
+FIRST WORKFLOW
+
+[H sz=240]02
+[H sz=64 c=C73E1D]Communication systems.
+
+[B]THE PROMISE
+[I]Status updates, meeting recaps, handoff notes, and stakeholder communications write themselves. You review and send. That is it.
+
+[B]THIS WEEK'S SESSIONS
+
+[B]2.1
+[B]Status update automation
+[I]Project data in, formatted update out — calibrated for the audience.
+[B]2.2
+[B]Meeting intelligence
+[I]Every meeting produces a structured artifact within minutes of ending.
+[B]2.3
+[B]Handoff and transition documents
+[I]The next person gets everything they need without asking you 50 questions.
+[B]2.4
+[B]Stakeholder communications
+[I]One project update, four tailored versions.
+
+[H sz=56 c=C73E1D]2.1
+WEEK 02  ·  FIRST WORKFLOW
+[B]Status update automation
+SESSION
+[B]2 / 1
+
+[B]INTENT
+[I]Project data in, formatted update out — calibrated for the audience.
+Stop writing the same update three times for three audiences.
+
+[B]TOOLS
+Claude · your project management tool
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+2.1  ·  STATUS UPDATE AUTOMATION
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  2.1A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  2.1B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+2.1  ·  STATUS UPDATE AUTOMATION
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Status update generator (project data in, formatted update out, calibrated for executive, manager, and team audiences)
+
+☐
+Weekly status automation workflow: pull data, generate update, review, distribute
+
+
+
+[B]PRACTICE
+Generate this Friday’s status update three ways. Send all three. Note which tone landed.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Where did the AI overstate confidence or hide a real risk? Add that to your prompt as a guardrail.
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]2.2
+WEEK 02  ·  FIRST WORKFLOW
+[B]Meeting intelligence
+SESSION
+[B]2 / 2
+
+[B]INTENT
+[I]Every meeting produces a structured artifact within minutes of ending.
+Transcription · action item extraction · decision documentation · follow-up tracking.
+
+[B]TOOLS
+Claude · Otter.ai or other transcription · your task system
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+2.2  ·  MEETING INTELLIGENCE
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  2.2A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  2.2B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+2.2  ·  MEETING INTELLIGENCE
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Meeting recap generator: transcript in, structured summary out with decisions, action items, owners, and deadlines
+
+☐
+Follow-up tracker that turns meeting action items into trackable tasks with reminders
+
+
+
+[B]PRACTICE
+Run the recap on three meetings this week. Compare to your handwritten notes. Where is the gap?
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Action items the AI extracted that you would have missed — what made them invisible to you in the room?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]2.3
+WEEK 02  ·  FIRST WORKFLOW
+[B]Handoff and transition documents
+SESSION
+[B]2 / 3
+
+[B]INTENT
+[I]The next person gets everything they need without asking you 50 questions.
+Comprehensive transition documents from project history, current state, open issues, contacts, and institutional knowledge.
+
+[B]TOOLS
+Claude · your project documentation
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+2.3  ·  HANDOFF AND TRANSITION DOCUMENTS
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  2.3A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  2.3B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+2.3  ·  HANDOFF AND TRANSITION DOCUMENTS
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Handoff document generator (context, current state, open items, key contacts, risks, institutional knowledge)
+
+☐
+Handoff template calibrated to three scenarios: project transition, role transition, team transition
+
+
+
+[B]PRACTICE
+Build a handoff document for a project as if you were leaving tomorrow. Have a teammate read it cold and tell you what is missing.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]What lives only in your head? Write it down once and never again.
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]2.4
+WEEK 02  ·  FIRST WORKFLOW
+[B]Stakeholder communications
+SESSION
+[B]2 / 4
+
+[B]INTENT
+[I]One project update, four tailored versions.
+Different stakeholders need different messages about the same thing.
+
+[B]TOOLS
+Claude
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+2.4  ·  STAKEHOLDER COMMUNICATIONS
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  2.4A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  2.4B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+2.4  ·  STAKEHOLDER COMMUNICATIONS
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Stakeholder communication matrix generator (one update, four audiences, four messages)
+
+☐
+Escalation communication template: how to communicate problems with the right level of detail and urgency
+
+
+
+[B]PRACTICE
+Take last week’s biggest project event. Generate the four versions. Send the appropriate one to each audience.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Which audience is hardest for you to write for? Build a richer prompt for that one.
+
+
+
+
+
+
+
+
+WEEK 02 · CAPSTONE
+[B]What you walk out with.
+
+[B]THIS WEEK'S CAPSTONE
+[I]A complete communication system: automated status updates, meeting recaps, handoff documents, and stakeholder matrices, all running from your actual projects.
+
+[B]INVENTORY
+List the artifacts you actually shipped this week. Not the ones you planned to ship — the ones that exist.
+
+[B]#
+[B]ARTIFACT
+[B]WHERE IT LIVES
+[B]01
+
+
+[B]02
+
+
+[B]03
+
+
+[B]04
+
+
+[B]05
+
+
+[B]06
+
+
+[B]07
+
+
+[B]08
+
+
+
+[B]END-OF-WEEK REFLECTION
+The compounding question. Don’t skip.
+[I]What system did I install this week that I will still be using six months from now?
+
+
+
+
+
+
+
+[I]What did I underestimate?
+
+
+
+
+
+
+
+[B]WEEK 03
+STACK BUILDING
+
+[H sz=240]03
+[H sz=64 c=C73E1D]Workflow automation.
+
+[B]THE PROMISE
+[I]Your tools talk to each other. Data flows between systems without you being the middleware.
+
+[B]THIS WEEK'S SESSIONS
+
+[B]3.1
+[B]Automation architecture
+[I]Know which automations are worth building before you build any.
+[B]3.2
+[B]No-code automation building
+[I]Real workflows that replace manual steps in your daily operations.
+[B]3.3
+[B]AI-enhanced automations
+[I]Add a brain to the pipe. Not just data movement — analysis and decision.
+[B]3.4
+[B]Error handling and monitoring
+[I]Automations that break silently are worse than no automation.
+
+[H sz=56 c=C73E1D]3.1
+WEEK 03  ·  STACK BUILDING
+[B]Automation architecture
+SESSION
+[B]3 / 1
+
+[B]INTENT
+[I]Know which automations are worth building before you build any.
+Map your workflow landscape. Frequency × complexity × impact.
+
+[B]TOOLS
+Claude · your task list
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+3.1  ·  AUTOMATION ARCHITECTURE
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  3.1A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  3.1B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+3.1  ·  AUTOMATION ARCHITECTURE
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Workflow automation matrix: every recurring task rated by frequency, complexity, and automation potential
+
+☐
+Prioritized automation roadmap: what to build first, second, third, with estimated time savings
+
+
+
+[B]PRACTICE
+List every recurring task in your week. Score each. Pick three to automate first.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Which task did you assume you had to do yourself? Why?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]3.2
+WEEK 03  ·  STACK BUILDING
+[B]No-code automation building
+SESSION
+[B]3 / 2
+
+[B]INTENT
+[I]Real workflows that replace manual steps in your daily operations.
+Triggers · actions · conditions · data transformations.
+
+[B]TOOLS
+n8n / Zapier / Make · your business tools
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+3.2  ·  NO-CODE AUTOMATION BUILDING
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  3.2A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  3.2B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+3.2  ·  NO-CODE AUTOMATION BUILDING
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Three working automations built in n8n, Zapier, or Make (task creation triggers, data sync, notification routing)
+
+☐
+Automation documentation template: what it does, what triggers it, what can break, how to fix it
+
+
+
+[B]PRACTICE
+Ship three live automations this week. Document each one immediately so future-you can debug it.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]First automation that broke — what did the failure teach you about your assumptions?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]3.3
+WEEK 03  ·  STACK BUILDING
+[B]AI-enhanced automations
+SESSION
+[B]3 / 3
+
+[B]INTENT
+[I]Add a brain to the pipe. Not just data movement — analysis and decision.
+AI inside the automation loop, not bolted on.
+
+[B]TOOLS
+Claude API · n8n / Zapier · your business tools
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+3.3  ·  AI-ENHANCED AUTOMATIONS
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  3.3A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  3.3B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+3.3  ·  AI-ENHANCED AUTOMATIONS
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Two AI-enhanced automations (e.g. incoming email triaged and drafted by AI, new lead researched and scored automatically)
+
+☐
+AI-in-the-loop pattern library: when to add AI to an automation, and when to keep it simple
+
+
+
+[B]PRACTICE
+Pick the dumbest, most repetitive judgment call you make. Put AI in the loop for it this week.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Where does adding AI actually slow things down or add risk? Write the rule for ‘keep it simple’.
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]3.4
+WEEK 03  ·  STACK BUILDING
+[B]Error handling and monitoring
+SESSION
+[B]3 / 4
+
+[B]INTENT
+[I]Automations that break silently are worse than no automation.
+Error detection · alerting · retry logic · graceful degradation.
+
+[B]TOOLS
+n8n / Zapier · Slack or email for alerts
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+3.4  ·  ERROR HANDLING AND MONITORING
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  3.4A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  3.4B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+3.4  ·  ERROR HANDLING AND MONITORING
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Error handling logic added to all existing automations: retry, alert, fallback, logging
+
+☐
+Automation monitoring dashboard: what ran, what succeeded, what failed, what needs attention
+
+
+
+[B]PRACTICE
+Intentionally break one of your automations to verify your alert fires. (Yes, do this.)
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]What does ‘graceful degradation’ look like for your highest-stakes workflow?
+
+
+
+
+
+
+
+
+WEEK 03 · CAPSTONE
+[B]What you walk out with.
+
+[B]THIS WEEK'S CAPSTONE
+[I]A connected automation system with 5+ workflows linking your tools, AI-enhanced decision points, and monitoring for reliability.
+
+[B]INVENTORY
+List the artifacts you actually shipped this week. Not the ones you planned to ship — the ones that exist.
+
+[B]#
+[B]ARTIFACT
+[B]WHERE IT LIVES
+[B]01
+
+
+[B]02
+
+
+[B]03
+
+
+[B]04
+
+
+[B]05
+
+
+[B]06
+
+
+[B]07
+
+
+[B]08
+
+
+
+[B]END-OF-WEEK REFLECTION
+The compounding question. Don’t skip.
+[I]What system did I install this week that I will still be using six months from now?
+
+
+
+
+
+
+
+[I]What did I underestimate?
+
+
+
+
+
+
+
+[B]WEEK 04
+COMPOUND SYSTEMS
+
+[H sz=240]04
+[H sz=64 c=C73E1D]Cross-functional coordination.
+
+[B]THE PROMISE
+[I]You see across every function in real time. Dashboards, scorecards, and accountability systems that keep everyone aligned without more meetings.
+
+[B]THIS WEEK'S SESSIONS
+
+[B]4.1
+[B]Operational scorecards
+[I]Are we on track? Green, yellow, or red. No interpretation required.
+[B]4.2
+[B]Accountability systems
+[I]Scorecards show status. Accountability systems drive action.
+[B]4.3
+[B]Resource planning and capacity
+[I]Stop discovering you are overcommitted after things start breaking.
+[B]4.4
+[B]Executive reporting
+[I]A 2-page brief a CEO can read in 5 minutes.
+
+[H sz=56 c=C73E1D]4.1
+WEEK 04  ·  COMPOUND SYSTEMS
+[B]Operational scorecards
+SESSION
+[B]4 / 1
+
+[B]INTENT
+[I]Are we on track? Green, yellow, or red. No interpretation required.
+Track the metrics that matter across sales, operations, finance, and delivery.
+
+[B]TOOLS
+Claude · Google Sheets · your business data
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+4.1  ·  OPERATIONAL SCORECARDS
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  4.1A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  4.1B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+4.1  ·  OPERATIONAL SCORECARDS
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Cross-functional scorecard with 12–15 metrics across 3–4 business functions, color-coded for status
+
+☐
+Scorecard generation prompt: feed in this week’s data, get back an updated scorecard with commentary on what changed
+
+
+
+[B]PRACTICE
+Stand up the scorecard for one function this week. Update it once. Notice what changes in your decisions.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Which metric, if it went red, would you only find out about three weeks late today?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]4.2
+WEEK 04  ·  COMPOUND SYSTEMS
+[B]Accountability systems
+SESSION
+[B]4 / 2
+
+[B]INTENT
+[I]Scorecards show status. Accountability systems drive action.
+When a metric goes yellow — who is responsible, what is the response, how do you confirm it happened?
+
+[B]TOOLS
+Claude · your project management tool
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+4.2  ·  ACCOUNTABILITY SYSTEMS
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  4.2A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  4.2B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+4.2  ·  ACCOUNTABILITY SYSTEMS
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Accountability matrix: metric, owner, response protocol, escalation path
+
+☐
+Weekly accountability review generator: scorecard data in, structured agenda out with talking points per owner
+
+
+
+[B]PRACTICE
+Run one weekly accountability review using the generator. Note where the protocol failed.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Where do you currently absorb a problem instead of routing it to its owner?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]4.3
+WEEK 04  ·  COMPOUND SYSTEMS
+[B]Resource planning and capacity
+SESSION
+[B]4 / 3
+
+[B]INTENT
+[I]Stop discovering you are overcommitted after things start breaking.
+Map current commitments against available resources. Flag overloads and gaps before they hit.
+
+[B]TOOLS
+Claude · your project / resource data
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+4.3  ·  RESOURCE PLANNING AND CAPACITY
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  4.3A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  4.3B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+4.3  ·  RESOURCE PLANNING AND CAPACITY
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Resource capacity model: team members, current commitments, available hours, utilization rates
+
+☐
+Capacity planning prompt that flags overloads, recommends reallocations, and projects constraints for the next 4 weeks
+
+
+
+[B]PRACTICE
+Build the model for your team. Run the 4-week projection. Reallocate one thing.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Who is silently over capacity right now? What is the cost of waiting another two weeks to address it?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]4.4
+WEEK 04  ·  COMPOUND SYSTEMS
+[B]Executive reporting
+SESSION
+[B]4 / 4
+
+[B]INTENT
+[I]A 2-page brief a CEO can read in 5 minutes.
+Synthesize scorecards, accountability, capacity, and operational health into one rolling summary.
+
+[B]TOOLS
+Claude · all previous tools
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+4.4  ·  EXECUTIVE REPORTING
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  4.4A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  4.4B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+4.4  ·  EXECUTIVE REPORTING
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Executive operations report generator: all operational data in, 2-page brief out
+
+☐
+Monthly operations review template with trend analysis, risk flags, and recommended decisions
+
+
+
+[B]PRACTICE
+Produce one executive brief this month. Send it to the person who would actually use it. Ask for one piece of feedback.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Where did the brief help a decision get made faster? Where did it not? Adjust.
+
+
+
+
+
+
+
+
+WEEK 04 · CAPSTONE
+[B]What you walk out with.
+
+[B]THIS WEEK'S CAPSTONE
+[I]A complete operational command center: cross-functional scorecards, accountability systems, capacity planning, and executive reporting, all connected to live business data.
+
+[B]INVENTORY
+List the artifacts you actually shipped this week. Not the ones you planned to ship — the ones that exist.
+
+[B]#
+[B]ARTIFACT
+[B]WHERE IT LIVES
+[B]01
+
+
+[B]02
+
+
+[B]03
+
+
+[B]04
+
+
+[B]05
+
+
+[B]06
+
+
+[B]07
+
+
+[B]08
+
+
+
+[B]END-OF-WEEK REFLECTION
+The compounding question. Don’t skip.
+[I]What system did I install this week that I will still be using six months from now?
+
+
+
+
+
+
+
+[I]What did I underestimate?
+
+
+
+
+
+
+
+[B]WEEK 05
+LAUNCH
+
+[H sz=240]05
+[H sz=64 c=C73E1D]Operator playbook.
+
+[B]THE PROMISE
+[I]Package everything into a portable toolkit. This is not tied to one company. This is your operating system as an operator, and it goes wherever you go.
+
+[B]THIS WEEK'S SESSIONS
+
+[B]5.1
+[B]Playbook assembly
+[I]Organize four weeks of work into a structured, deployable kit.
+[B]5.2
+[B]Diagnostic toolkit
+[I]Walk into any business and find the problems within the first week.
+[B]5.3
+[B]Implementation playbook
+[I]Diagnosing problems is half the job. Implementing solutions is the other half.
+[B]5.4
+[B]Portfolio and positioning
+[I]Evidence beats narrative.
+
+[H sz=56 c=C73E1D]5.1
+WEEK 05  ·  LAUNCH
+[B]Playbook assembly
+SESSION
+[B]5 / 1
+
+[B]INTENT
+[I]Organize four weeks of work into a structured, deployable kit.
+SOPs, communication templates, automation blueprints, scorecards, accountability — all documented, templated, ready.
+
+[B]TOOLS
+Claude · your documentation platform
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+5.1  ·  PLAYBOOK ASSEMBLY
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  5.1A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  5.1B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+5.1  ·  PLAYBOOK ASSEMBLY
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Complete operator playbook with 20+ documented tools, templates, and workflows
+
+☐
+Quick-start guide: how to deploy the playbook in a new organization in the first 30 days
+
+
+
+[B]PRACTICE
+Index every artifact you have built. Move what matters into the playbook. Cut what does not.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]If you handed this to your replacement tomorrow, what would still be missing?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]5.2
+WEEK 05  ·  LAUNCH
+[B]Diagnostic toolkit
+SESSION
+[B]5 / 2
+
+[B]INTENT
+[I]Walk into any business and find the problems within the first week.
+Structured assessment: questions, scoring, gap identification, prioritized recommendations.
+
+[B]TOOLS
+Claude
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+5.2  ·  DIAGNOSTIC TOOLKIT
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  5.2A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  5.2B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+5.2  ·  DIAGNOSTIC TOOLKIT
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Operational diagnostic framework: assessment questions, scoring rubric, gap identification, prioritized recommendations
+
+☐
+Diagnostic report template that produces a professional assessment from raw interview and observation data
+
+
+
+[B]PRACTICE
+Run the diagnostic on your own current operation. Be honest. Score it.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Which of your own gaps did you score generously? Why?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]5.3
+WEEK 05  ·  LAUNCH
+[B]Implementation playbook
+SESSION
+[B]5 / 3
+
+[B]INTENT
+[I]Diagnosing problems is half the job. Implementing solutions is the other half.
+Change management · training materials · rollout plans · success metrics.
+
+[B]TOOLS
+Claude
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+5.3  ·  IMPLEMENTATION PLAYBOOK
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  5.3A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  5.3B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+5.3  ·  IMPLEMENTATION PLAYBOOK
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Implementation plan generator: improvement initiative in, phased rollout plan out with communications, training, and success metrics
+
+☐
+Change management communication template set: announcement, training, check-in, review
+
+
+
+[B]PRACTICE
+Pick one improvement from your own diagnostic. Build the rollout plan. Run it.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]Where did the plan survive contact with reality? Where did it not?
+
+
+
+
+
+
+
+[H sz=56 c=C73E1D]5.4
+WEEK 05  ·  LAUNCH
+[B]Portfolio and positioning
+SESSION
+[B]5 / 4
+
+[B]INTENT
+[I]Evidence beats narrative.
+Whether you are looking for a new role, pitching a consulting engagement, or justifying impact — package the proof.
+
+[B]TOOLS
+Claude
+
+
+[B]NOTES
+[I]Live during the session. Capture the texture, not just the bullets.
+
+
+
+
+
+
+
+
+
+
+
+
+5.4  ·  PORTFOLIO AND POSITIONING
+
+[B]PROMPTS
+[I]Capture the prompts that worked. Verbatim. Tag with the model and the result you got.
+[B]PROMPT  5.4A
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]PROMPT  5.4B
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+5.4  ·  PORTFOLIO AND POSITIONING
+
+[B]DELIVERABLES
+[I]Ship before you leave the session. Real work, not hypothetical.
+☐
+Portfolio of operational improvements: before/after metrics, systems built, efficiency gains documented
+
+☐
+2-page operator case study: situation inherited, systems built, measurable results
+
+
+
+[B]PRACTICE
+Write the case study from this 5-week program as if it were a real engagement. Because it was.
+WHAT I WILL DO THIS WEEK:
+
+
+
+
+
+
+[B]REFLECTION
+[I]What would you charge for this work next time?
+
+
+
+
+
+
+
+
+WEEK 05 · CAPSTONE
+[B]What you walk out with.
+
+[B]THIS WEEK'S CAPSTONE
+[I]A portable operator playbook (20+ templates, diagnostic framework, implementation toolkit, and portfolio) ready to deploy in any organization.
+
+[B]INVENTORY
+List the artifacts you actually shipped this week. Not the ones you planned to ship — the ones that exist.
+
+[B]#
+[B]ARTIFACT
+[B]WHERE IT LIVES
+[B]01
+
+
+[B]02
+
+
+[B]03
+
+
+[B]04
+
+
+[B]05
+
+
+[B]06
+
+
+[B]07
+
+
+[B]08
+
+
+
+[B]END-OF-WEEK REFLECTION
+The compounding question. Don’t skip.
+[I]What system did I install this week that I will still be using six months from now?
+
+
+
+
+
+
+
+[I]What did I underestimate?
+
+
+
+
+
+
+
+APPENDIX A · MASTER PROMPT LIBRARY
+[B]Your portable prompt set.
+
+As you finish each session, copy your best working prompts here. By the end of the cohort you will have a curated set you can carry across companies. The session prompt cards are scratchpaper. This is the canonical version.
+
+[B]01  ·  PROCESS EXTRACTION
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]02  ·  SOP GENERATION
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+[B]03  ·  PROCESS OPTIMIZATION
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]04  ·  DRIFT DETECTION
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+[B]05  ·  STATUS UPDATES
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]06  ·  MEETING RECAP
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+[B]07  ·  HANDOFF
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]08  ·  STAKEHOLDER MATRIX
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+[B]09  ·  AUTOMATION DESIGN
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]10  ·  AI-IN-THE-LOOP
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+[B]11  ·  SCORECARD
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+[B]12  ·  EXECUTIVE BRIEF
+USE / MODEL ____________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+APPENDIX B · TOOL STACK
+[B]What you ran on.
+
+Document the actual tools you settled on through the cohort. Future-you and your replacement will both want this.
+
+[B]LAYER
+[B]TOOL
+[B]USE CASE
+[B]AI / Drafting
+
+
+[B]Transcription
+
+
+[B]Documentation
+
+
+[B]Project / Tasks
+
+
+[B]Automation
+
+
+[B]Data / Sheets
+
+
+[B]Communication
+
+
+[B]Monitoring / Alerts
+
+
+[B]Reporting
+
+
+[B]Other
+
+
+
+
+APPENDIX C · OPERATIONAL DIAGNOSTIC
+[B]Score any operation in 60 minutes.
+
+Use this on your own operation, on a client’s, or on a company you’re thinking about joining. Score each gap 1–5. Five is bulletproof. One is dangerous. Anything below three is the priority.
+
+[B]THE FOUR GAPS
+[B]VISIBILITY
+[I]Can leadership see what is actually happening across functions in real time, without manual rollups?
+SCORE
+[B]____ / 5
+
+EVIDENCE:
+
+
+
+
+[B]ACCOUNTABILITY
+[I]When a metric goes red, is it obvious who owns the response, and does the response actually happen?
+SCORE
+[B]____ / 5
+
+EVIDENCE:
+
+
+
+
+[B]CAPACITY
+[I]Do you know who is over-allocated and where the next bottleneck will appear, before it appears?
+SCORE
+[B]____ / 5
+
+EVIDENCE:
+
+
+
+
+[B]DOCUMENTATION
+[I]If a key person left tomorrow, would the work continue, or would three weeks of institutional knowledge walk out the door?
+SCORE
+[B]____ / 5
+
+EVIDENCE:
+
+
+
+
+
+
+[B]THE SINGLE BIGGEST LEVERAGE POINT
+Of the four gaps, the one to fix first is rarely the lowest-scoring one. It’s the one where a small change creates the most downstream effect.
+[B]MY PICK:
+
+
+
+
+
+[B]WHY:
+
+
+
+
+
+
+APPENDIX D · PORTFOLIO
+[B]The case for you.
+
+This is the page you point at when someone asks what you actually did. Fill it in with hard numbers from your own work during the cohort. Update it after every engagement for the rest of your career.
+
+OPERATION
+
+
+ROLE
+
+
+DURATION
+
+
+[B]THE SITUATION I INHERITED
+
+
+
+
+
+
+[B]THE SYSTEMS I BUILT
+
+
+
+
+
+
+
+
+
+[B]MEASURABLE RESULTS
+[B]BEFORE
+
+[B]AFTER
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[B]TWO-LINE SUMMARY
+If someone asks what you did in one breath, this is the answer.
+
+
+
+
+
+
+
+[B]END OF PLAYBOOK
+[I]You did the work.
+[I]Now go run something.
+
+
+
+[B]COLOPHON
+[I]Set in Arial, Georgia, and Courier New. Printed on warm white. First edition.
+[I]AI for Operators is a TVGG program. Built in Mansfield, Texas.

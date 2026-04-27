@@ -1,0 +1,203 @@
+/* ============================================================
+   MINIMALIST SWISS 01 — DESIGN SYSTEM
+   ------------------------------------------------------------
+   01 · TOKENS        (atoms: color, scale, grid, weight)
+   02 · BASE          (reset, defaults)
+   03 · ATOMS         (.dot .rule .label .num .mono .word)
+   04 · MOLECULES     (.row, .kpi, .item, .card, .stack)
+   05 · ORGANISMS     (.grid12, .header, .footer)
+   06 · TEMPLATE      (.surface — .ink and .paper variants)
+   ============================================================ */
+
+/* ─── 01 · TOKENS ─────────────────────────────────────────── */
+:root {
+  /* Color — strictly limited */
+  --ink:        #111111;
+  --paper:      #F2F0EB;
+  --paper-2:    #E5E2D9;
+  --rule:       #111111;
+  --rule-soft:  rgba(17,17,17,0.18);
+  --rule-dim:   rgba(242,240,235,0.18);
+  --mute:       #6E6E6E;
+  --mute-paper: rgba(17,17,17,0.55);
+  --mute-ink:   rgba(242,240,235,0.55);
+  --accent:     #E63B11;     /* one accent — Swiss red */
+
+  /* Typography — single sans + mono */
+  --font:    'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* Modular scale */
+  --t-mega:    240px;
+  --t-display: 168px;
+  --t-h1:      120px;
+  --t-h2:       88px;
+  --t-h3:       64px;
+  --t-h4:       44px;
+  --t-lead:     32px;
+  --t-body:     24px;
+  --t-cap:      18px;
+  --t-meta:     14px;
+
+  /* Grid */
+  --pad-x:     96px;
+  --pad-y:     72px;
+  --col-gap:   32px;
+  --row-gap:   40px;
+}
+
+/* ─── 02 · BASE ───────────────────────────────────────────── */
+html, body { margin:0; padding:0; background:#0a0a0a; }
+* { box-sizing: border-box; }
+
+/* surface — apply to your top-level page/slide/card container */
+.surface {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font);
+  font-feature-settings: "ss01","ss02","cv11";
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  position: relative;
+  overflow: hidden;
+  --rule-soft: var(--rule-dim);
+  --mute-paper: var(--mute-ink);
+}
+.surface.paper {
+  background: var(--paper);
+  color: var(--ink);
+  --rule-soft: rgba(17,17,17,0.18);
+  --mute-paper: rgba(17,17,17,0.55);
+}
+
+/* ─── 03 · ATOMS ──────────────────────────────────────────── */
+.mono  { font-family: var(--mono); font-weight: 500; letter-spacing: 0; text-transform: uppercase; }
+.label { font-family: var(--mono); font-weight: 500; font-size: var(--t-meta); letter-spacing: 0.14em; text-transform: uppercase; }
+.cap   { font-family: var(--mono); font-weight: 500; font-size: var(--t-cap);  letter-spacing: 0.10em; text-transform: uppercase; }
+.num   { font-family: var(--font); font-weight: 500; font-feature-settings: "tnum"; letter-spacing: -0.04em; }
+
+.dot   { display:inline-block; width:10px; height:10px; background: var(--accent); border-radius: 50%; vertical-align: 1px; }
+.sq    { display:inline-block; width:10px; height:10px; background: currentColor; }
+.bar   { display:inline-block; width:24px; height:2px; background: currentColor; vertical-align: 5px; }
+
+.rule  { border:0; border-top: 1px solid var(--rule-soft); margin:0; }
+.rule.bold { border-top: 2px solid currentColor; }
+
+.accent { color: var(--accent); }
+.mute   { color: var(--mute-paper); }
+
+/* type primitives */
+.h-mega    { font-size: var(--t-mega);    font-weight: 600; line-height: 0.86; letter-spacing: -0.045em; margin: 0; }
+.h-display { font-size: var(--t-display); font-weight: 500; line-height: 0.90; letter-spacing: -0.035em; margin: 0; }
+.h-1       { font-size: var(--t-h1);      font-weight: 500; line-height: 0.94; letter-spacing: -0.030em; margin: 0; }
+.h-2       { font-size: var(--t-h2);      font-weight: 500; line-height: 0.98; letter-spacing: -0.025em; margin: 0; }
+.h-3       { font-size: var(--t-h3);      font-weight: 500; line-height: 1.00; letter-spacing: -0.020em; margin: 0; }
+.h-4       { font-size: var(--t-h4);      font-weight: 500; line-height: 1.10; letter-spacing: -0.015em; margin: 0; }
+.lead      { font-size: var(--t-lead);    font-weight: 400; line-height: 1.30; letter-spacing: -0.010em; }
+.body      { font-size: var(--t-body);    font-weight: 400; line-height: 1.45; }
+
+/* ─── 04 · MOLECULES ──────────────────────────────────────── */
+.bar-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 32px;
+}
+.bar-row .group { display:flex; gap: 24px; align-items:center; }
+
+.kpi { display:flex; flex-direction: column; gap: 12px; }
+.kpi .v { font-size: 144px; font-weight: 500; line-height: 0.85; letter-spacing: -0.045em; font-feature-settings:"tnum"; }
+.kpi .k { font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mute); }
+
+.item { display:flex; flex-direction: column; gap: 14px; padding-top: 18px; border-top: 1px solid currentColor; }
+.item .head { display:flex; justify-content: space-between; align-items: baseline; }
+.item .head .k { font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
+.item .head .n { font-family: var(--mono); font-size: 14px; letter-spacing: 0.10em; opacity: 0.5; }
+.item .b { font-size: 24px; line-height: 1.3; font-weight: 400; }
+
+.card {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 56px 56px 40px;
+  display: flex; flex-direction: column;
+  position: relative;
+}
+.surface.paper .card { background: #fff; outline: 1px solid var(--rule-soft); }
+.card .head { display:flex; justify-content: space-between; align-items: flex-start; margin-bottom: 36px; }
+.card .foot { margin-top: auto; padding-top: 22px; border-top: 1px solid var(--rule-soft); display:flex; justify-content: space-between; }
+
+.chip {
+  display:inline-flex; align-items:center; gap: 10px;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  font-family: var(--mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.chip.solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip.accent { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+.pill { display:inline-flex; align-items:center; padding: 6px 14px; font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
+.pill.amber { background: #E0AB00; color: var(--ink); }
+.pill.red   { background: var(--accent); color: var(--paper); }
+.pill.green { background: #2F8F4D; color: var(--paper); }
+
+/* ─── 05 · ORGANISMS ──────────────────────────────────────── */
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--col-gap);
+}
+
+.header {
+  position: absolute; top: var(--pad-y); left: var(--pad-x); right: var(--pad-x);
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--col-gap);
+  align-items: start;
+}
+.header .left  { grid-column: 1 / 7; display:flex; gap: 18px; align-items: center; }
+.header .right { grid-column: 7 / 13; display:flex; gap: 28px; justify-content: flex-end; align-items: center; }
+.header, .header * { font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+.footer {
+  position: absolute; bottom: var(--pad-y); left: var(--pad-x); right: var(--pad-x);
+  display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--col-gap);
+  align-items: end;
+  padding-top: 22px;
+  border-top: 1px solid currentColor;
+}
+.footer .left  { grid-column: 1 / 7; }
+.footer .mid   { grid-column: 7 / 11; }
+.footer .right { grid-column: 11 / 13; text-align: right; }
+.footer, .footer * { font-family: var(--mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
+
+/* ─── 06 · TEMPLATE / CANVAS ─────────────────────────────── */
+.canvas {
+  position: absolute;
+  top: calc(var(--pad-y) + 56px);
+  bottom: calc(var(--pad-y) + 60px);
+  left: var(--pad-x);
+  right: var(--pad-x);
+  display: grid; grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: min-content;
+  gap: var(--col-gap);
+  align-content: start;
+}
+.canvas.fill { align-content: stretch; grid-auto-rows: auto; }
+
+/* column spans */
+.c1  { grid-column: span 1;  }
+.c2  { grid-column: span 2;  }
+.c3  { grid-column: span 3;  }
+.c4  { grid-column: span 4;  }
+.c5  { grid-column: span 5;  }
+.c6  { grid-column: span 6;  }
+.c7  { grid-column: span 7;  }
+.c8  { grid-column: span 8;  }
+.c9  { grid-column: span 9;  }
+.c10 { grid-column: span 10; }
+.c11 { grid-column: span 11; }
+.c12 { grid-column: span 12; }
+.bleed { grid-column: 1 / -1; }
+
+.gap-y-sm { row-gap: 24px; }
+.gap-y-md { row-gap: 48px; }
+.gap-y-lg { row-gap: 72px; }
+
+.flow > * + * { margin-top: 24px; }
+.flow-lg > * + * { margin-top: 48px; }

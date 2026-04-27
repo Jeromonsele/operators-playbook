@@ -1,0 +1,2775 @@
+<!DOCTYPE html><html lang="en"><head>
+
+
+<meta charset="utf-8">
+<title>The Operator's Playbook — A workbook for the AI for Operators cohort</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="system/minimalist-swiss.css">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="data.js" defer></script>
+<script src="render.js" defer></script>
+</head>
+<body data-new-gr-c-s-check-loaded="14.1286.0" data-gr-ext-installed="" data-gr-aaa-loaded="14.1286.0" data-gr-aaa-notch-connection-id="1777308499029-0.4863154447479885" data-cc-id="cc-1" style="cursor: crosshair;" data-new-gr-c-s-loaded="14.1286.0"><div class="shell">
+      <nav class="side">
+        <div class="brand">
+          <span class="lo">Operator's <span class="accent">Playbook.</span></span>
+          <span class="meta">Edition 1.32 · Cohort 01</span>
+        </div>
+        <div class="group">
+          <div class="gh"><span>Front</span></div>
+          <a href="#top"><span class="id">00</span><span class="t">Cover</span></a>
+          <a href="#how"><span class="id">00.1</span><span class="t">How to use</span></a>
+          <a href="#program"><span class="id">00.2</span><span class="t">Program at a glance</span></a>
+        </div>
+        
+      <div class="group">
+        <div class="gh"><span>Week 01</span><span class="gn">Foundation</span></div>
+        <a href="#w01"><span class="id">01.0</span><span class="t">Self-writing SOPs.</span></a>
+        <a href="#s1.1"><span class="id">1.1</span><span class="t">Process extraction</span></a><a href="#s1.2"><span class="id">1.2</span><span class="t">SOP generation</span></a><a href="#s1.3"><span class="id">1.3</span><span class="t">Process optimization</span></a><a href="#s1.4"><span class="id">1.4</span><span class="t">Living documentation</span></a>
+        <a href="#cap01"><span class="id">01.C</span><span class="t" style="color:var(--accent);">Capstone</span></a>
+      </div>
+      <div class="group">
+        <div class="gh"><span>Week 02</span><span class="gn">First Workflow</span></div>
+        <a href="#w02"><span class="id">02.0</span><span class="t">Communication systems.</span></a>
+        <a href="#s2.1"><span class="id">2.1</span><span class="t">Status update automation</span></a><a href="#s2.2"><span class="id">2.2</span><span class="t">Meeting intelligence</span></a><a href="#s2.3"><span class="id">2.3</span><span class="t">Handoff &amp; transition documents</span></a><a href="#s2.4"><span class="id">2.4</span><span class="t">Stakeholder communications</span></a>
+        <a href="#cap02"><span class="id">02.C</span><span class="t" style="color:var(--accent);">Capstone</span></a>
+      </div>
+      <div class="group">
+        <div class="gh"><span>Week 03</span><span class="gn">Stack Building</span></div>
+        <a href="#w03"><span class="id">03.0</span><span class="t">Workflow automation.</span></a>
+        <a href="#s3.1"><span class="id">3.1</span><span class="t">Automation architecture</span></a><a href="#s3.2"><span class="id">3.2</span><span class="t">No-code automation building</span></a><a href="#s3.3"><span class="id">3.3</span><span class="t">AI-enhanced automations</span></a><a href="#s3.4"><span class="id">3.4</span><span class="t">Error handling &amp; monitoring</span></a>
+        <a href="#cap03"><span class="id">03.C</span><span class="t" style="color:var(--accent);">Capstone</span></a>
+      </div>
+      <div class="group">
+        <div class="gh"><span>Week 04</span><span class="gn">Compound Systems</span></div>
+        <a href="#w04"><span class="id">04.0</span><span class="t">Cross-functional coordination.</span></a>
+        <a href="#s4.1"><span class="id">4.1</span><span class="t">Operational scorecards</span></a><a href="#s4.2"><span class="id">4.2</span><span class="t">Accountability systems</span></a><a href="#s4.3"><span class="id">4.3</span><span class="t">Resource planning &amp; capacity</span></a><a href="#s4.4"><span class="id">4.4</span><span class="t">Executive reporting</span></a>
+        <a href="#cap04"><span class="id">04.C</span><span class="t" style="color:var(--accent);">Capstone</span></a>
+      </div>
+      <div class="group">
+        <div class="gh"><span>Week 05</span><span class="gn">Launch</span></div>
+        <a href="#w05"><span class="id">05.0</span><span class="t">Operator playbook.</span></a>
+        <a href="#s5.1"><span class="id">5.1</span><span class="t">Playbook assembly</span></a><a href="#s5.2"><span class="id">5.2</span><span class="t">Diagnostic toolkit</span></a><a href="#s5.3"><span class="id">5.3</span><span class="t">Implementation playbook</span></a><a href="#s5.4"><span class="id">5.4</span><span class="t">Portfolio &amp; positioning</span></a>
+        <a href="#cap05"><span class="id">05.C</span><span class="t" style="color:var(--accent);">Capstone</span></a>
+      </div>
+        <div class="group">
+          <div class="gh"><span>Appendix</span></div>
+          <a href="#apA"><span class="id">A</span><span class="t">Master prompt library</span></a><a href="#apB"><span class="id">B</span><span class="t">Tool stack</span></a><a href="#apC"><span class="id">C</span><span class="t">Operational diagnostic</span></a><a href="#apD"><span class="id">D</span><span class="t">Portfolio</span></a>
+        </div>
+        <div class="progress">
+          <div class="gh"><span>Progress</span><span class="pct">0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+      </nav><main>
+      
+    <section class="hero" id="top" data-cc-id="cc-3">
+      <div class="top">
+        <span class="l" data-cc-id="cc-4" style="">AI for Operators · Edition 1.32 · Cohort 01</span>
+        <span data-cc-id="cc-2" style="">Spring 2026</span>
+      </div>
+      <h1>
+        <span class="small">The</span>
+        Operator's<br><span class="accent">Playbook.</span>
+      </h1>
+      <p class="lede">A companion workbook for the AI for Operators cohort. Five weeks. Twenty sessions. One portable operating system.</p>
+
+      <div class="meta-grid">
+        <div><span class="k">Operator</span><input class="" data-key="hero.operator" type="text" value="" placeholder="Your name"></div>
+        <div><span class="k">Role / Company</span><input class="" data-key="hero.role" type="text" value="" placeholder="Title, org"></div>
+        <div><span class="k">Cohort</span><span class="v">Cohort 01 · Edition 1.32</span></div>
+        <div><span class="k">Start date</span><input class="" data-key="hero.start" type="text" value="" placeholder="YYYY / MM / DD"></div>
+      </div>
+    </section>
+      
+    <section class="block" id="how">
+      <div class="section-head">
+        <span class="id"><span class="accent">00 ·</span> How to use this playbook</span>
+        <h2>Read once.<br>Fill in for the rest of your career.</h2>
+      </div>
+      <p style="font-size:18px; line-height:1.55; max-width:720px; margin:0 0 32px; color:rgba(17,17,17,0.78);">
+        Every session has space for the prompts you keep, the notes you take, and the deliverables you ship.
+        What you walk out with at the end of week five is built page by page, here.
+      </p>
+      <div class="rules-grid">
+      <div class="rule">
+        <span class="n">01</span>
+        <span class="b">Capture prompts that work.</span>
+        <span class="t">Verbatim. Tag the model and what you got back. The library at the back is built one card at a time.</span>
+      </div>
+      <div class="rule">
+        <span class="n">02</span>
+        <span class="b">Fill the reflection.</span>
+        <span class="t">It is the compounding mechanism. Skip it once and the program is half as effective.</span>
+      </div>
+      <div class="rule">
+        <span class="n">03</span>
+        <span class="b">Ship the deliverables.</span>
+        <span class="t">With your real work, not a hypothetical. Your portfolio is built from these.</span>
+      </div></div>
+    </section>
+      
+    <section class="block" id="program">
+      <div class="section-head">
+        <span class="id"><span class="accent">00 ·</span> Program at a glance</span>
+        <h2>Five weeks.<br>One operating system.</h2>
+      </div>
+      <p style="font-size:18px; line-height:1.55; max-width:720px; margin:0 0 32px; color:rgba(17,17,17,0.78);">
+        The program builds in layers. Each week installs one capability that compounds with the last.
+      </p>
+      <div class="program-table">
+      <a class="program-row" href="#w01">
+        <span class="wk">01</span>
+        <div class="body">
+          <div class="ph">Foundation</div>
+          <div class="cap">Self-writing SOPs.</div>
+        </div>
+        <div class="promise">Your processes document themselves. No more spending weekends writing procedures nobody reads.</div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="program-row" href="#w02">
+        <span class="wk">02</span>
+        <div class="body">
+          <div class="ph">First Workflow</div>
+          <div class="cap">Communication systems.</div>
+        </div>
+        <div class="promise">Status updates, meeting recaps, handoff notes, and stakeholder communications write themselves. You review and send. That is it.</div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="program-row" href="#w03">
+        <span class="wk">03</span>
+        <div class="body">
+          <div class="ph">Stack Building</div>
+          <div class="cap">Workflow automation.</div>
+        </div>
+        <div class="promise">Your tools talk to each other. Data flows between systems without you being the middleware.</div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="program-row" href="#w04">
+        <span class="wk">04</span>
+        <div class="body">
+          <div class="ph">Compound Systems</div>
+          <div class="cap">Cross-functional coordination.</div>
+        </div>
+        <div class="promise">You see across every function in real time. Dashboards, scorecards, and accountability systems that keep everyone aligned without more meetings.</div>
+        <div class="arrow">→</div>
+      </a>
+      <a class="program-row" href="#w05">
+        <span class="wk">05</span>
+        <div class="body">
+          <div class="ph">Launch</div>
+          <div class="cap">Operator playbook.</div>
+        </div>
+        <div class="promise">Package everything into a portable toolkit. Not tied to one company. This is your operating system as an operator, and it goes wherever you go.</div>
+        <div class="arrow">→</div>
+      </a></div>
+    </section>
+      
+    <section class="week" id="w01">
+      <div class="head">
+        <h2 class="num">01</h2>
+        <div class="right">
+          <div class="ph">Week 01 · Foundation</div>
+          <h3 class="ttl">Self-writing SOPs.</h3>
+          <div class="promise">Your processes document themselves. No more spending weekends writing procedures nobody reads.</div>
+        </div>
+      </div>
+      <div class="ses-list">
+      <a href="#s1.1">
+        <span class="id">1.1</span>
+        <span class="t">Process extraction</span>
+        <span class="d">Pull a complete process out of someone's head in 15 minutes.</span>
+      </a>
+      <a href="#s1.2">
+        <span class="id">1.2</span>
+        <span class="t">SOP generation</span>
+        <span class="d">Turn raw process notes into a professional SOP.</span>
+      </a>
+      <a href="#s1.3">
+        <span class="id">1.3</span>
+        <span class="t">Process optimization</span>
+        <span class="d">Find redundant steps, unnecessary approvals, and bottlenecks.</span>
+      </a>
+      <a href="#s1.4">
+        <span class="id">1.4</span>
+        <span class="t">Living documentation</span>
+        <span class="d">Documentation that updates itself as the process drifts.</span>
+      </a></div>
+    </section>
+    
+    <section class="session" id="s1.1">
+      <div class="ses-head">
+        <h4 class="num">1.1</h4>
+        <div>
+          <div class="meta">
+            <span>Week 01 · 1 of 5</span>
+            <span class="session-no">Session 1 of 4</span>
+          </div>
+          <h3>Process extraction</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Pull a complete process out of someone's head in 15 minutes. Use AI as an interview partner — structured questions that surface the real workflow, not the official one.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Voice recorder / transcript tool</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.1.1" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.1A</span>
+          <span class="pt">20-question interview script</span>
+          <button class="copy" data-copy="1.1A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.1A" contenteditable="true" data-key="prompt.1.1.1.1A.body">You are helping me extract a complete, accurate process from a team member in a 15-minute interview. The goal is to capture what they ACTUALLY do, not what they'd describe in a performance review.
+
+The role is: [role]
+The process is: [process]
+What I already know about it: [3-5 sentences]
+
+Generate a 20-question interview script organized in 4 layers:
+
+Layer 1 — Official Story (4 questions): The canonical walkthrough. Linear narrative. Use these to establish baseline so you can later spot contradictions.
+
+Layer 2 — Artifact Trail (4 questions): Force reference to real work products. "Show me the last X" / "What did that actually look like" / "Pull up the file from last Tuesday's job."
+
+Layer 3 — Exception Map (6 questions): Hunt for failures, workarounds, and edge cases. Use critical incident framing. "Tell me about the last time this went sideways." "What's the weirdest version you've ever seen?"
+
+Layer 4 — Tribal Layer (6 questions): Surface unwritten knowledge. "Why do you do it that way?" (ladder 3 levels deep). "Who taught you this part?" "What would a new hire get wrong that you wouldn't?"
+
+For each question, include: the question text, what I'm actually listening for (the signal), and a follow-up probe if they give me a surface-level answer.
+
+Avoid generic BA-textbook questions. Assume the interviewee will default to the sanitized version; the script must pressure-test every answer.</div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.1.1.1A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.1.1.1A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.1B</span>
+          <span class="pt">Transcript → three artifacts</span>
+          <button class="copy" data-copy="1.1B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.1B" contenteditable="true" data-key="prompt.1.1.1.1B.body">Here is a transcript of a process extraction interview with [role] about [process].
+
+Produce three artifacts:
+
+1. The canonical SOP: a step-by-step process document structured as main flow + branching conditionals + exception handlers. Format it as a flowchart in prose (not bullet points of tasks — a graph of decisions).
+
+2. The "what they didn't say" list: based on this transcript, what questions should I have asked that I didn't? Where are the gaps, contradictions, or unspoken assumptions? What would a new hire need to know that this interview didn't surface?
+
+3. The tribal knowledge inventory: pull out every piece of information that appeared to be learned from experience, from another person, or from workarounds — things that aren't written down anywhere. Flag which of these represent single-points-of-failure (knowledge that leaves when that person leaves).
+
+For each of the three, be specific. Quote the interview where relevant.</div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.1.1.1B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.1.1.1B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.1.1.0">
+        <div class="box"></div>
+        <div class="lab">20-question process extraction interview template.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.1.1.1">
+        <div class="box"></div>
+        <div class="lab">A transcribed and structured process document generated from a real conversation.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Pick one teammate. Pick one process they own that lives in their head. Run a 15-minute extraction interview this week.</div>
+            <textarea class="field short" data-key="practice.1.1" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Where did the official process and the real process diverge?</div>
+            <textarea class="field medium" data-key="reflect.1.1" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s1.2">
+      <div class="ses-head">
+        <h4 class="num">1.2</h4>
+        <div>
+          <div class="meta">
+            <span>Week 01 · 1 of 5</span>
+            <span class="session-no">Session 2 of 4</span>
+          </div>
+          <h3>SOP generation</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Turn raw process notes into a professional SOP. AI handles formatting, decision trees, exception handling, role assignments, quality checks. You handle accuracy.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Your documentation platform</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.1.2" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.2A</span>
+          <span class="pt">Raw notes → executable SOP</span>
+          <button class="copy" data-copy="1.2A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.2A" contenteditable="true" data-key="prompt.1.2.1.2A.body">You are an expert operations consultant building an SOP from raw extraction notes. The SOP must be executable by a new hire on day one without access to the original process owner.
+
+PROCESS: [name]
+ROLE EXECUTING: [job title]
+BUSINESS CONTEXT: [1–2 sentences]
+RAW INPUT: [paste extracted notes, transcript, or Session 1 output]
+
+Generate the SOP in exactly this structure:
+
+1. PURPOSE &amp; SUCCESS CRITERIA — One sentence on why this exists. Then 2–4 specific, measurable criteria, written so they can be checked Y/N after the fact.
+
+2. PRECONDITIONS &amp; INPUTS — Bulleted list. What must be true, accessed, or in-hand before step 1. If a precondition is missing, the executor should STOP.
+
+3. ROLES — RACI-lite: Executor, Approver, Notified, Owner. One line each.
+
+4. MAIN FLOW — Numbered steps. Verb-first. One action per step. For each: action, expected outcome/artifact, estimated time.
+
+5. DECISION POINTS — Every if/then from the raw input, broken out as explicit branches under the relevant step number. → If [condition]: [action + branch destination]. Ladder deep — surface conditionals the original author didn't state explicitly. Flag inferred ones as "INFERRED — verify with author."
+
+6. EXCEPTION HANDLERS — For each high-risk step or decision, format E-1, E-2... Each has: trigger, immediate action, escalation, documentation requirement.
+
+7. QUALITY CHECKS — How does the executor verify the output? How does a reviewer verify it later? What artifact proves completion?
+
+8. OPEN QUESTIONS — What did the raw input leave ambiguous? What contradictions or gaps did you notice? What should I verify with the process owner before publishing?
+
+Tone: operational. No filler. No marketing voice. Written for someone who needs to execute.</div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.2.1.2A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.2.1.2A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.2B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="1.2B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.2B" contenteditable="true" data-key="prompt.1.2.1.2B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.2.1.2B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.2.1.2B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.1.2.0">
+        <div class="box"></div>
+        <div class="lab">SOP generation prompt that produces formatted, complete procedures from raw notes.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.1.2.1">
+        <div class="box"></div>
+        <div class="lab">Three SOPs generated from your actual business processes, ready for team review.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Generate three SOPs from the process you extracted in 1.1 plus two more. Have one teammate review each.</div>
+            <textarea class="field short" data-key="practice.1.2" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What did the AI miss that only the human running the process would catch?</div>
+            <textarea class="field medium" data-key="reflect.1.2" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s1.3">
+      <div class="ses-head">
+        <h4 class="num">1.3</h4>
+        <div>
+          <div class="meta">
+            <span>Week 01 · 1 of 5</span>
+            <span class="session-no">Session 3 of 4</span>
+          </div>
+          <h3>Process optimization</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Find redundant steps, unnecessary approvals, and bottlenecks. Use AI to analyze your SOPs for inefficiencies and surface a prioritized list of improvements with estimated time savings.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.1.3" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.3A</span>
+          <span class="pt">SOP waste audit</span>
+          <button class="copy" data-copy="1.3A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.3A" contenteditable="true" data-key="prompt.1.3.1.3A.body">You are an operations consultant performing a waste audit on an SOP. Your job is to find inefficiencies, automation candidates, and redesign opportunities. Be specific, ruthless, and quantitative where possible.
+
+SOP INPUT: [paste the SOP]
+
+BUSINESS CONTEXT:
+- Frequency: how often this runs per week/month
+- Executor cost: fully-loaded hourly rate (default $60/hr if unspecified)
+- Pain points the business owner has flagged
+- Constraints: tools, systems, team size, regulatory requirements
+
+Produce an optimization report:
+
+1. WASTE SCAN — seven categories: redundant work, unnecessary approvals, handoff friction, tribal dependency, waiting waste, verification waste, rework loops. Per finding: quote the step, explain the waste, estimate time impact per run.
+
+2. BOTTLENECK ANALYSIS — 1-3 steps that most constrain cycle time. Not the longest step — the step where work queues up. Explain why and what upstream/downstream effects each creates.
+
+3. AUTOMATION LADDER — per step: L0 Eliminate · L1 Simplify · L2 Templatize · L3 AI Augment · L4 Full Automate. Default stance: most steps are L1 or L2 unless proven otherwise.
+
+4. REDESIGN PERSPECTIVE — if you were building this from scratch today, what would you do differently? Distinguish "nice to improve" from "why does this exist at all."
+
+5. PRIORITIZED RECOMMENDATIONS — per item: description, waste type, automation level, time saved per run (min), annual time saved, dollar value, difficulty (L/M/H), risk (L/M/H). Rank by annual $ ÷ difficulty.
+
+6. QUICK WINS — top 3 Low-difficulty + meaningful annual value. Implementable in under one week. Include exactly how to start.
+
+7. STRATEGIC BETS — High difficulty, transformational. Worth scoping as projects, not quick fixes. Explain the business case.
+
+8. OPEN QUESTIONS — assumptions that should be validated.
+
+Tone: sharp, specific, quantitative. Every recommendation grounded in a specific step or handoff. "Reduce bottlenecks" is not acceptable. "Eliminate step 7's manager approval — executor has same data and no judgment is added; saves 15 min/run, $780/yr" is acceptable.</div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.3.1.3A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.3.1.3A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.3B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="1.3B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.3B" contenteditable="true" data-key="prompt.1.3.1.3B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.3.1.3B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.3.1.3B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.1.3.0">
+        <div class="box"></div>
+        <div class="lab">Optimization prompt that analyzes any SOP and surfaces inefficiencies, automation candidates, and time savings.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.1.3.1">
+        <div class="box"></div>
+        <div class="lab">Optimization reports for your three SOPs with prioritized recommendations.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Run optimization on each of your three SOPs. Pick the top recommendation from each and ship it.</div>
+            <textarea class="field short" data-key="practice.1.3" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Which improvement was the cheapest to implement and the most valuable? Pattern-match for next time.</div>
+            <textarea class="field medium" data-key="reflect.1.3" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s1.4">
+      <div class="ses-head">
+        <h4 class="num">1.4</h4>
+        <div>
+          <div class="meta">
+            <span>Week 01 · 1 of 5</span>
+            <span class="session-no">Session 4 of 4</span>
+          </div>
+          <h3>Living documentation</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Documentation that updates itself as the process drifts. Quarterly reviews, change detection, version tracking — so your SOPs stop dying on the shelf.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Your documentation platform</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.1.4" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.4A</span>
+          <span class="pt">Drift analysis</span>
+          <button class="copy" data-copy="1.4A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.4A" contenteditable="true" data-key="prompt.1.4.1.4A.body">You are an operations auditor performing a drift analysis. Compare a documented process against current reality and surface discrepancies. Be evidence-based.
+
+DOCUMENTED SOP: [paste the current SOP]
+
+CURRENT REALITY INPUTS (any or all):
+- Fresh interview transcript with the current executor
+- Recent artifacts from real runs (emails, Slack, files, tickets)
+- Screenshots of current tool interfaces referenced in the SOP
+- Recent process failures or escalations
+- Known changes since last review (tool migrations, org changes, policy updates)
+
+SOP LAST REVIEWED: [date]
+INPUTS DATE RANGE: [date range]
+
+Produce:
+
+1. DRIFT SCAN BY TYPE — for each, list findings or "None detected":
+   a) Environment drift — tools/UI/systems that changed
+   b) Practice drift — steps the executor is doing differently (omissions and additions)
+   c) Policy drift — rules in the SOP that conflict with current company policy or compliance
+   d) Personnel drift — names/roles/approvers that don't match reality
+   Per finding: quote the SOP line, describe what's actually happening, severity (L/M/H).
+
+2. SILENT FAILURES — areas where the SOP says something is happening but evidence suggests it isn't. Most dangerous because nobody notices. Flag High by default.
+
+3. STRUCTURAL SHIFTS — has the shape changed? Distinguish cosmetic updates from structural redesigns. If structural: flag for full re-authoring.
+
+4. CHANGE LOG — list of edits to apply. Per item: section/step, current text (quoted), proposed replacement, reason (drift type + evidence), severity.
+
+5. FRESH GAPS — things not in the current SOP that SHOULD be, based on reality.
+
+6. CONFIDENCE + OPEN QUESTIONS — your overall confidence; what inputs would sharpen it.
+
+Tone: forensic. Every finding cites evidence. Generic "this seems outdated" not acceptable. Specific "Step 7 references HubSpot's Export button; March 2026 redesign moved this to Settings → Data → Download" is acceptable.</div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.4.1.4A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.4.1.4A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 1.4B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="1.4B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="1.4B" contenteditable="true" data-key="prompt.1.4.1.4B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.1.4.1.4B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.1.4.1.4B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.1.4.0">
+        <div class="box"></div>
+        <div class="lab">Documentation maintenance workflow with quarterly review triggers, change detection prompts, version tracking.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.1.4.1">
+        <div class="box"></div>
+        <div class="lab">Drift detection prompt that compares current practice to documented procedures.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Set the quarterly review trigger on a real calendar. Document the version-control convention you'll use.</div>
+            <textarea class="field short" data-key="practice.1.4" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What is the smallest signal that tells you a process has drifted?</div>
+            <textarea class="field medium" data-key="reflect.1.4" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="capstone" id="cap01">
+      <div class="ttl">Week 01 · Capstone</div>
+      <h2>What you walk out <span class="accent">with.</span></h2>
+      <p class="promise">Three production-ready SOPs extracted from real processes, optimized for efficiency, and set up with a living documentation system.</p>
+
+      <div class="inv-head">
+        <span>#</span>
+        <span>Artifact</span>
+        <span>Where it lives</span>
+      </div>
+      <div class="inv-row">
+        <span class="n">01</span>
+        <input data-key="inv.01.0.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.01.0.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">02</span>
+        <input data-key="inv.01.1.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.01.1.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">03</span>
+        <input data-key="inv.01.2.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.01.2.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">04</span>
+        <input data-key="inv.01.3.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.01.3.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">05</span>
+        <input data-key="inv.01.4.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.01.4.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">06</span>
+        <input data-key="inv.01.5.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.01.5.where" type="text" placeholder="Where it lives" value="">
+      </div>
+
+      <div class="end-q">
+        <span class="q">What system did I install this week<br>that I will still be using in six months?</span>
+        <textarea class="field medium" data-key="cap.01.q1" placeholder="Be specific."></textarea>
+      </div>
+      <div class="end-q">
+        <span class="q">What did I underestimate?</span>
+        <textarea class="field medium" data-key="cap.01.q2" placeholder="Be honest."></textarea>
+      </div>
+    </section>
+    <section class="week" id="w02">
+      <div class="head">
+        <h2 class="num">02</h2>
+        <div class="right">
+          <div class="ph">Week 02 · First Workflow</div>
+          <h3 class="ttl">Communication systems.</h3>
+          <div class="promise">Status updates, meeting recaps, handoff notes, and stakeholder communications write themselves. You review and send. That is it.</div>
+        </div>
+      </div>
+      <div class="ses-list">
+      <a href="#s2.1">
+        <span class="id">2.1</span>
+        <span class="t">Status update automation</span>
+        <span class="d">Project data in, formatted update out — calibrated for the audience.</span>
+      </a>
+      <a href="#s2.2">
+        <span class="id">2.2</span>
+        <span class="t">Meeting intelligence</span>
+        <span class="d">Every meeting produces a structured artifact within minutes of ending.</span>
+      </a>
+      <a href="#s2.3">
+        <span class="id">2.3</span>
+        <span class="t">Handoff &amp; transition documents</span>
+        <span class="d">The next person gets everything they need without asking 50 questions.</span>
+      </a>
+      <a href="#s2.4">
+        <span class="id">2.4</span>
+        <span class="t">Stakeholder communications</span>
+        <span class="d">One project update, four tailored versions.</span>
+      </a></div>
+    </section>
+    
+    <section class="session" id="s2.1">
+      <div class="ses-head">
+        <h4 class="num">2.1</h4>
+        <div>
+          <div class="meta">
+            <span>Week 02 · 2 of 5</span>
+            <span class="session-no">Session 1 of 4</span>
+          </div>
+          <h3>Status update automation</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Project data in, formatted update out — calibrated for the audience. Stop writing the same update three times for three audiences.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Your project management tool</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.2.1" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.1A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="2.1A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.1A" contenteditable="true" data-key="prompt.2.1.2.1A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.1.2.1A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.1.2.1A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.1B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="2.1B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.1B" contenteditable="true" data-key="prompt.2.1.2.1B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.1.2.1B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.1.2.1B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.2.1.0">
+        <div class="box"></div>
+        <div class="lab">Status update generator: project data in, formatted update out, calibrated for executive, manager, and team.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.2.1.1">
+        <div class="box"></div>
+        <div class="lab">Weekly status automation workflow: pull data, generate update, review, distribute.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Generate this Friday's status update three ways. Send all three. Note which tone landed.</div>
+            <textarea class="field short" data-key="practice.2.1" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Where did the AI overstate confidence or hide a real risk? Add that to your prompt as a guardrail.</div>
+            <textarea class="field medium" data-key="reflect.2.1" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s2.2">
+      <div class="ses-head">
+        <h4 class="num">2.2</h4>
+        <div>
+          <div class="meta">
+            <span>Week 02 · 2 of 5</span>
+            <span class="session-no">Session 2 of 4</span>
+          </div>
+          <h3>Meeting intelligence</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Every meeting produces a structured artifact within minutes of ending. Transcription · action item extraction · decision documentation · follow-up tracking.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Otter.ai or other transcription</span><span>Your task system</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.2.2" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.2A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="2.2A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.2A" contenteditable="true" data-key="prompt.2.2.2.2A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.2.2.2A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.2.2.2A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.2B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="2.2B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.2B" contenteditable="true" data-key="prompt.2.2.2.2B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.2.2.2B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.2.2.2B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.2.2.0">
+        <div class="box"></div>
+        <div class="lab">Meeting recap generator: transcript in, structured summary out with decisions, action items, owners, deadlines.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.2.2.1">
+        <div class="box"></div>
+        <div class="lab">Follow-up tracker that turns meeting actions into trackable tasks with reminders.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Run the recap on three meetings this week. Compare to your handwritten notes. Where is the gap?</div>
+            <textarea class="field short" data-key="practice.2.2" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Action items the AI extracted that you would have missed — what made them invisible to you in the room?</div>
+            <textarea class="field medium" data-key="reflect.2.2" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s2.3">
+      <div class="ses-head">
+        <h4 class="num">2.3</h4>
+        <div>
+          <div class="meta">
+            <span>Week 02 · 2 of 5</span>
+            <span class="session-no">Session 3 of 4</span>
+          </div>
+          <h3>Handoff &amp; transition documents</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">The next person gets everything they need without asking 50 questions. Comprehensive transition documents from project history, current state, open issues, contacts, and institutional knowledge.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Your project documentation</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.2.3" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.3A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="2.3A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.3A" contenteditable="true" data-key="prompt.2.3.2.3A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.3.2.3A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.3.2.3A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.3B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="2.3B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.3B" contenteditable="true" data-key="prompt.2.3.2.3B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.3.2.3B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.3.2.3B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.2.3.0">
+        <div class="box"></div>
+        <div class="lab">Handoff document generator: context, current state, open items, key contacts, risks, institutional knowledge.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.2.3.1">
+        <div class="box"></div>
+        <div class="lab">Handoff template calibrated to three scenarios: project, role, team transition.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Build a handoff document for a project as if you were leaving tomorrow. Have a teammate read it cold and tell you what's missing.</div>
+            <textarea class="field short" data-key="practice.2.3" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What lives only in your head? Write it down once and never again.</div>
+            <textarea class="field medium" data-key="reflect.2.3" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s2.4">
+      <div class="ses-head">
+        <h4 class="num">2.4</h4>
+        <div>
+          <div class="meta">
+            <span>Week 02 · 2 of 5</span>
+            <span class="session-no">Session 4 of 4</span>
+          </div>
+          <h3>Stakeholder communications</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">One project update, four tailored versions. Different stakeholders need different messages about the same thing.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.2.4" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.4A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="2.4A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.4A" contenteditable="true" data-key="prompt.2.4.2.4A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.4.2.4A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.4.2.4A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 2.4B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="2.4B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="2.4B" contenteditable="true" data-key="prompt.2.4.2.4B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.2.4.2.4B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.2.4.2.4B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.2.4.0">
+        <div class="box"></div>
+        <div class="lab">Stakeholder communication matrix generator: one update, four audiences, four messages.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.2.4.1">
+        <div class="box"></div>
+        <div class="lab">Escalation communication template: how to communicate problems with the right level of detail and urgency.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Take last week's biggest project event. Generate the four versions. Send the appropriate one to each audience.</div>
+            <textarea class="field short" data-key="practice.2.4" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Which audience is hardest for you to write for? Build a richer prompt for that one.</div>
+            <textarea class="field medium" data-key="reflect.2.4" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="capstone" id="cap02">
+      <div class="ttl">Week 02 · Capstone</div>
+      <h2>What you walk out <span class="accent">with.</span></h2>
+      <p class="promise">A complete communication system: automated status updates, meeting recaps, handoff documents, and stakeholder matrices, all running from your actual projects.</p>
+
+      <div class="inv-head">
+        <span>#</span>
+        <span>Artifact</span>
+        <span>Where it lives</span>
+      </div>
+      <div class="inv-row">
+        <span class="n">01</span>
+        <input data-key="inv.02.0.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.02.0.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">02</span>
+        <input data-key="inv.02.1.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.02.1.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">03</span>
+        <input data-key="inv.02.2.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.02.2.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">04</span>
+        <input data-key="inv.02.3.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.02.3.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">05</span>
+        <input data-key="inv.02.4.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.02.4.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">06</span>
+        <input data-key="inv.02.5.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.02.5.where" type="text" placeholder="Where it lives" value="">
+      </div>
+
+      <div class="end-q">
+        <span class="q">What system did I install this week<br>that I will still be using in six months?</span>
+        <textarea class="field medium" data-key="cap.02.q1" placeholder="Be specific."></textarea>
+      </div>
+      <div class="end-q">
+        <span class="q">What did I underestimate?</span>
+        <textarea class="field medium" data-key="cap.02.q2" placeholder="Be honest."></textarea>
+      </div>
+    </section>
+    <section class="week" id="w03">
+      <div class="head">
+        <h2 class="num">03</h2>
+        <div class="right">
+          <div class="ph">Week 03 · Stack Building</div>
+          <h3 class="ttl">Workflow automation.</h3>
+          <div class="promise">Your tools talk to each other. Data flows between systems without you being the middleware.</div>
+        </div>
+      </div>
+      <div class="ses-list">
+      <a href="#s3.1">
+        <span class="id">3.1</span>
+        <span class="t">Automation architecture</span>
+        <span class="d">Know which automations are worth building before you build any.</span>
+      </a>
+      <a href="#s3.2">
+        <span class="id">3.2</span>
+        <span class="t">No-code automation building</span>
+        <span class="d">Real workflows that replace manual steps in your daily operations.</span>
+      </a>
+      <a href="#s3.3">
+        <span class="id">3.3</span>
+        <span class="t">AI-enhanced automations</span>
+        <span class="d">Add a brain to the pipe.</span>
+      </a>
+      <a href="#s3.4">
+        <span class="id">3.4</span>
+        <span class="t">Error handling &amp; monitoring</span>
+        <span class="d">Automations that break silently are worse than no automation.</span>
+      </a></div>
+    </section>
+    
+    <section class="session" id="s3.1">
+      <div class="ses-head">
+        <h4 class="num">3.1</h4>
+        <div>
+          <div class="meta">
+            <span>Week 03 · 3 of 5</span>
+            <span class="session-no">Session 1 of 4</span>
+          </div>
+          <h3>Automation architecture</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Know which automations are worth building before you build any. Map your operation, find the highest-value pipes, design before you wire.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.3.1" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.1A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="3.1A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.1A" contenteditable="true" data-key="prompt.3.1.3.1A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.1.3.1A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.1.3.1A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.1B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="3.1B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.1B" contenteditable="true" data-key="prompt.3.1.3.1B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.1.3.1B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.1.3.1B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.3.1.0">
+        <div class="box"></div>
+        <div class="lab">Automation candidate inventory: every manual pipe in your operation, ranked by ROI.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.3.1.1">
+        <div class="box"></div>
+        <div class="lab">Architecture sketch for your top three automations.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Pick your #1 from the inventory. Pre-mortem it before building. What breaks first?</div>
+            <textarea class="field short" data-key="practice.3.1" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What did you almost build that you now know you shouldn't?</div>
+            <textarea class="field medium" data-key="reflect.3.1" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s3.2">
+      <div class="ses-head">
+        <h4 class="num">3.2</h4>
+        <div>
+          <div class="meta">
+            <span>Week 03 · 3 of 5</span>
+            <span class="session-no">Session 2 of 4</span>
+          </div>
+          <h3>No-code automation building</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Real workflows that replace manual steps in your daily operations. Pick one platform. Get good at it.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>n8n / Zapier / Make</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.3.2" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.2A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="3.2A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.2A" contenteditable="true" data-key="prompt.3.2.3.2A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.2.3.2A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.2.3.2A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.2B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="3.2B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.2B" contenteditable="true" data-key="prompt.3.2.3.2B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.2.3.2B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.2.3.2B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.3.2.0">
+        <div class="box"></div>
+        <div class="lab">One live, end-to-end automation replacing a manual workflow.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.3.2.1">
+        <div class="box"></div>
+        <div class="lab">A reference architecture you can apply to the next two.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Ship the #1 from session 3.1. Run it for the rest of the week. Log every break.</div>
+            <textarea class="field short" data-key="practice.3.2" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Where did the platform fight you, and where did it disappear?</div>
+            <textarea class="field medium" data-key="reflect.3.2" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s3.3">
+      <div class="ses-head">
+        <h4 class="num">3.3</h4>
+        <div>
+          <div class="meta">
+            <span>Week 03 · 3 of 5</span>
+            <span class="session-no">Session 3 of 4</span>
+          </div>
+          <h3>AI-enhanced automations</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Add a brain to the pipe. Not just data movement — analysis and decision. AI as a step in the workflow.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude API</span><span>Your automation platform</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.3.3" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.3A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="3.3A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.3A" contenteditable="true" data-key="prompt.3.3.3.3A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.3.3.3A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.3.3.3A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.3B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="3.3B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.3B" contenteditable="true" data-key="prompt.3.3.3.3B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.3.3.3B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.3.3.3B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.3.3.0">
+        <div class="box"></div>
+        <div class="lab">An AI-in-the-loop step inserted into one of your automations.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.3.3.1">
+        <div class="box"></div>
+        <div class="lab">A prompt + guardrails spec for that step (inputs, outputs, failure modes).</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Add an AI judgment step to your week-3.2 automation. Compare 20 runs to your manual version.</div>
+            <textarea class="field short" data-key="practice.3.3" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Where did AI judgment beat yours, and where did it hallucinate?</div>
+            <textarea class="field medium" data-key="reflect.3.3" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s3.4">
+      <div class="ses-head">
+        <h4 class="num">3.4</h4>
+        <div>
+          <div class="meta">
+            <span>Week 03 · 3 of 5</span>
+            <span class="session-no">Session 4 of 4</span>
+          </div>
+          <h3>Error handling &amp; monitoring</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Automations that break silently are worse than no automation. Build in detection, alerting, and graceful failure from day one.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Your automation platform</span><span>Slack / email alerts</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.3.4" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.4A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="3.4A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.4A" contenteditable="true" data-key="prompt.3.4.3.4A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.4.3.4A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.4.3.4A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 3.4B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="3.4B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="3.4B" contenteditable="true" data-key="prompt.3.4.3.4B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.3.4.3.4B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.3.4.3.4B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.3.4.0">
+        <div class="box"></div>
+        <div class="lab">Monitoring layer on every live automation: health check, error alert, retry logic.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.3.4.1">
+        <div class="box"></div>
+        <div class="lab">An operations dashboard showing run-rate, failure rate, last success per workflow.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Break each of your automations on purpose. Confirm the alert fires.</div>
+            <textarea class="field short" data-key="practice.3.4" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Which silent failure would have hurt the most? Document the near-miss.</div>
+            <textarea class="field medium" data-key="reflect.3.4" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="capstone" id="cap03">
+      <div class="ttl">Week 03 · Capstone</div>
+      <h2>What you walk out <span class="accent">with.</span></h2>
+      <p class="promise">Three live automations replacing manual work, each instrumented with monitoring and an AI-augmented decision step.</p>
+
+      <div class="inv-head">
+        <span>#</span>
+        <span>Artifact</span>
+        <span>Where it lives</span>
+      </div>
+      <div class="inv-row">
+        <span class="n">01</span>
+        <input data-key="inv.03.0.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.03.0.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">02</span>
+        <input data-key="inv.03.1.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.03.1.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">03</span>
+        <input data-key="inv.03.2.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.03.2.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">04</span>
+        <input data-key="inv.03.3.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.03.3.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">05</span>
+        <input data-key="inv.03.4.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.03.4.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">06</span>
+        <input data-key="inv.03.5.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.03.5.where" type="text" placeholder="Where it lives" value="">
+      </div>
+
+      <div class="end-q">
+        <span class="q">What system did I install this week<br>that I will still be using in six months?</span>
+        <textarea class="field medium" data-key="cap.03.q1" placeholder="Be specific."></textarea>
+      </div>
+      <div class="end-q">
+        <span class="q">What did I underestimate?</span>
+        <textarea class="field medium" data-key="cap.03.q2" placeholder="Be honest."></textarea>
+      </div>
+    </section>
+    <section class="week" id="w04">
+      <div class="head">
+        <h2 class="num">04</h2>
+        <div class="right">
+          <div class="ph">Week 04 · Compound Systems</div>
+          <h3 class="ttl">Cross-functional coordination.</h3>
+          <div class="promise">You see across every function in real time. Dashboards, scorecards, and accountability systems that keep everyone aligned without more meetings.</div>
+        </div>
+      </div>
+      <div class="ses-list">
+      <a href="#s4.1">
+        <span class="id">4.1</span>
+        <span class="t">Operational scorecards</span>
+        <span class="d">Are we on track? Green, yellow, or red.</span>
+      </a>
+      <a href="#s4.2">
+        <span class="id">4.2</span>
+        <span class="t">Accountability systems</span>
+        <span class="d">Scorecards show status.</span>
+      </a>
+      <a href="#s4.3">
+        <span class="id">4.3</span>
+        <span class="t">Resource planning &amp; capacity</span>
+        <span class="d">Stop discovering you are overcommitted after things start breaking.</span>
+      </a>
+      <a href="#s4.4">
+        <span class="id">4.4</span>
+        <span class="t">Executive reporting</span>
+        <span class="d">A 2-page brief a CEO can read in 5 minutes.</span>
+      </a></div>
+    </section>
+    
+    <section class="session" id="s4.1">
+      <div class="ses-head">
+        <h4 class="num">4.1</h4>
+        <div>
+          <div class="meta">
+            <span>Week 04 · 4 of 5</span>
+            <span class="session-no">Session 1 of 4</span>
+          </div>
+          <h3>Operational scorecards</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Are we on track? Green, yellow, or red. No interpretation required. The same data, the same definitions, every week.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Google Sheets / Looker</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.4.1" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.1A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="4.1A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.1A" contenteditable="true" data-key="prompt.4.1.4.1A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.1.4.1A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.1.4.1A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.1B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="4.1B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.1B" contenteditable="true" data-key="prompt.4.1.4.1B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.1.4.1B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.1.4.1B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.4.1.0">
+        <div class="box"></div>
+        <div class="lab">An operational scorecard with metrics, definitions, owners, and traffic-light thresholds.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.4.1.1">
+        <div class="box"></div>
+        <div class="lab">A weekly auto-fill workflow that pulls live data into the scorecard.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Publish the scorecard to your team. Defend every metric on it.</div>
+            <textarea class="field short" data-key="practice.4.1" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Which metric are you afraid to display? Display it next.</div>
+            <textarea class="field medium" data-key="reflect.4.1" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s4.2">
+      <div class="ses-head">
+        <h4 class="num">4.2</h4>
+        <div>
+          <div class="meta">
+            <span>Week 04 · 4 of 5</span>
+            <span class="session-no">Session 2 of 4</span>
+          </div>
+          <h3>Accountability systems</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Scorecards show status. Accountability systems drive action. When red appears, who owns the response, and does it actually happen?</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Your task system</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.4.2" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.2A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="4.2A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.2A" contenteditable="true" data-key="prompt.4.2.4.2A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.2.4.2A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.2.4.2A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.2B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="4.2B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.2B" contenteditable="true" data-key="prompt.4.2.4.2B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.2.4.2B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.2.4.2B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.4.2.0">
+        <div class="box"></div>
+        <div class="lab">Owner-per-metric register tied to the scorecard.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.4.2.1">
+        <div class="box"></div>
+        <div class="lab">Auto-generated response template: when red, what gets posted, by whom, by when.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Run one full red-light cycle: detect → notify → respond → close. Time it.</div>
+            <textarea class="field short" data-key="practice.4.2" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Which red went uncovered for the longest? Why?</div>
+            <textarea class="field medium" data-key="reflect.4.2" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s4.3">
+      <div class="ses-head">
+        <h4 class="num">4.3</h4>
+        <div>
+          <div class="meta">
+            <span>Week 04 · 4 of 5</span>
+            <span class="session-no">Session 3 of 4</span>
+          </div>
+          <h3>Resource planning &amp; capacity</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Stop discovering you are overcommitted after things start breaking. Capacity models, allocation tracking, forward-looking pressure forecasts.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Google Sheets</span><span>Claude</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.4.3" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.3A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="4.3A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.3A" contenteditable="true" data-key="prompt.4.3.4.3A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.3.4.3A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.3.4.3A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.3B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="4.3B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.3B" contenteditable="true" data-key="prompt.4.3.4.3B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.3.4.3B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.3.4.3B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.4.3.0">
+        <div class="box"></div>
+        <div class="lab">Capacity model showing committed vs available hours per person, per week, 6 weeks out.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.4.3.1">
+        <div class="box"></div>
+        <div class="lab">Overload-detection rule: trigger condition, signal, owner.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Forecast next month's capacity. Check it against what actually happens.</div>
+            <textarea class="field short" data-key="practice.4.3" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Where was the model wrong, and what signal did you miss?</div>
+            <textarea class="field medium" data-key="reflect.4.3" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s4.4">
+      <div class="ses-head">
+        <h4 class="num">4.4</h4>
+        <div>
+          <div class="meta">
+            <span>Week 04 · 4 of 5</span>
+            <span class="session-no">Session 4 of 4</span>
+          </div>
+          <h3>Executive reporting</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">A 2-page brief a CEO can read in 5 minutes. Status, risk, ask. No filler.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.4.4" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.4A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="4.4A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.4A" contenteditable="true" data-key="prompt.4.4.4.4A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.4.4.4A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.4.4.4A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 4.4B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="4.4B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="4.4B" contenteditable="true" data-key="prompt.4.4.4.4B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.4.4.4.4B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.4.4.4.4B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.4.4.0">
+        <div class="box"></div>
+        <div class="lab">Executive brief generator: dashboard data → 2-page document.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.4.4.1">
+        <div class="box"></div>
+        <div class="lab">A delivered brief, marked up by an executive, with their edits captured.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Send one. Ask for one piece of feedback. Apply it next week.</div>
+            <textarea class="field short" data-key="practice.4.4" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What did the executive cut that you thought was essential?</div>
+            <textarea class="field medium" data-key="reflect.4.4" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="capstone" id="cap04">
+      <div class="ttl">Week 04 · Capstone</div>
+      <h2>What you walk out <span class="accent">with.</span></h2>
+      <p class="promise">A live operational scorecard, an accountability system tied to it, a capacity model, and a 2-page executive brief — all running from real data.</p>
+
+      <div class="inv-head">
+        <span>#</span>
+        <span>Artifact</span>
+        <span>Where it lives</span>
+      </div>
+      <div class="inv-row">
+        <span class="n">01</span>
+        <input data-key="inv.04.0.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.04.0.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">02</span>
+        <input data-key="inv.04.1.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.04.1.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">03</span>
+        <input data-key="inv.04.2.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.04.2.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">04</span>
+        <input data-key="inv.04.3.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.04.3.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">05</span>
+        <input data-key="inv.04.4.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.04.4.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">06</span>
+        <input data-key="inv.04.5.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.04.5.where" type="text" placeholder="Where it lives" value="">
+      </div>
+
+      <div class="end-q">
+        <span class="q">What system did I install this week<br>that I will still be using in six months?</span>
+        <textarea class="field medium" data-key="cap.04.q1" placeholder="Be specific."></textarea>
+      </div>
+      <div class="end-q">
+        <span class="q">What did I underestimate?</span>
+        <textarea class="field medium" data-key="cap.04.q2" placeholder="Be honest."></textarea>
+      </div>
+    </section>
+    <section class="week" id="w05">
+      <div class="head">
+        <h2 class="num">05</h2>
+        <div class="right">
+          <div class="ph">Week 05 · Launch</div>
+          <h3 class="ttl">Operator playbook.</h3>
+          <div class="promise">Package everything into a portable toolkit. Not tied to one company. This is your operating system as an operator, and it goes wherever you go.</div>
+        </div>
+      </div>
+      <div class="ses-list">
+      <a href="#s5.1">
+        <span class="id">5.1</span>
+        <span class="t">Playbook assembly</span>
+        <span class="d">Organize four weeks of work into a structured, deployable kit.</span>
+      </a>
+      <a href="#s5.2">
+        <span class="id">5.2</span>
+        <span class="t">Diagnostic toolkit</span>
+        <span class="d">Walk into any business and find the problems within the first week.</span>
+      </a>
+      <a href="#s5.3">
+        <span class="id">5.3</span>
+        <span class="t">Implementation playbook</span>
+        <span class="d">Diagnosing problems is half the job.</span>
+      </a>
+      <a href="#s5.4">
+        <span class="id">5.4</span>
+        <span class="t">Portfolio &amp; positioning</span>
+        <span class="d">Evidence beats narrative.</span>
+      </a></div>
+    </section>
+    
+    <section class="session" id="s5.1">
+      <div class="ses-head">
+        <h4 class="num">5.1</h4>
+        <div>
+          <div class="meta">
+            <span>Week 05 · 5 of 5</span>
+            <span class="session-no">Session 1 of 4</span>
+          </div>
+          <h3>Playbook assembly</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Organize four weeks of work into a structured, deployable kit. Templates, prompts, runbooks — indexed and explained.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Notion / Google Docs</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.5.1" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.1A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="5.1A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.1A" contenteditable="true" data-key="prompt.5.1.5.1A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.1.5.1A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.1.5.1A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.1B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="5.1B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.1B" contenteditable="true" data-key="prompt.5.1.5.1B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.1.5.1B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.1.5.1B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.5.1.0">
+        <div class="box"></div>
+        <div class="lab">A single index of every artifact you've shipped, by category.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.5.1.1">
+        <div class="box"></div>
+        <div class="lab">Three readme pages: how to use, when to use, what to expect.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Hand the playbook to one peer cold. Watch them use it. Note every confusion.</div>
+            <textarea class="field short" data-key="practice.5.1" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What was obvious to you and opaque to them?</div>
+            <textarea class="field medium" data-key="reflect.5.1" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s5.2">
+      <div class="ses-head">
+        <h4 class="num">5.2</h4>
+        <div>
+          <div class="meta">
+            <span>Week 05 · 5 of 5</span>
+            <span class="session-no">Session 2 of 4</span>
+          </div>
+          <h3>Diagnostic toolkit</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Walk into any business and find the problems within the first week. The four-gap diagnostic: visibility, accountability, capacity, documentation.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Appendix C</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.5.2" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.2A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="5.2A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.2A" contenteditable="true" data-key="prompt.5.2.5.2A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.2.5.2A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.2.5.2A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.2B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="5.2B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.2B" contenteditable="true" data-key="prompt.5.2.5.2B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.2.5.2B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.2.5.2B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.5.2.0">
+        <div class="box"></div>
+        <div class="lab">A 60-minute diagnostic script you can run on any operation.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.5.2.1">
+        <div class="box"></div>
+        <div class="lab">An output template: top three gaps, evidence, recommended first move.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Run the diagnostic on your own operation. Then on a peer's. Compare findings.</div>
+            <textarea class="field short" data-key="practice.5.2" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">Which gap is hardest to see from the outside?</div>
+            <textarea class="field medium" data-key="reflect.5.2" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s5.3">
+      <div class="ses-head">
+        <h4 class="num">5.3</h4>
+        <div>
+          <div class="meta">
+            <span>Week 05 · 5 of 5</span>
+            <span class="session-no">Session 3 of 4</span>
+          </div>
+          <h3>Implementation playbook</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Diagnosing problems is half the job. Implementing solutions is the other half. A 30/60/90 plan you can adapt to any context.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.5.3" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.3A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="5.3A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.3A" contenteditable="true" data-key="prompt.5.3.5.3A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.3.5.3A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.3.5.3A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.3B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="5.3B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.3B" contenteditable="true" data-key="prompt.5.3.5.3B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.3.5.3B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.3.5.3B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.5.3.0">
+        <div class="box"></div>
+        <div class="lab">A 30/60/90 implementation template tied to the diagnostic.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.5.3.1">
+        <div class="box"></div>
+        <div class="lab">Stakeholder sequencing plan: who you talk to, in what order, with what ask.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Pick one diagnostic finding. Write the 30-day plan. Defend it to a peer.</div>
+            <textarea class="field short" data-key="practice.5.3" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What would slow this plan in a real organization that you didn't account for?</div>
+            <textarea class="field medium" data-key="reflect.5.3" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="session" id="s5.4">
+      <div class="ses-head">
+        <h4 class="num">5.4</h4>
+        <div>
+          <div class="meta">
+            <span>Week 05 · 5 of 5</span>
+            <span class="session-no">Session 4 of 4</span>
+          </div>
+          <h3>Portfolio &amp; positioning</h3>
+        </div>
+      </div>
+
+      <div class="ses-grid">
+
+        <div class="ses-row">
+          <div class="k">Intent</div>
+          <div class="v"><div class="intent">Evidence beats narrative. The case study from this cohort, written as if it were a real engagement. Because it was.</div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Tools</div>
+          <div class="v"><div class="tools"><span>Claude</span><span>Appendix D</span></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Notes</div>
+          <div class="v"><textarea class="field medium" data-key="notes.5.4" placeholder="Live during the session. Capture the texture, not just the bullets."></textarea></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Prompts</div>
+          <div class="v"><div class="prompt-stack">
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.4A</span>
+          <span class="pt">Your prompt</span>
+          <button class="copy" data-copy="5.4A">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.4A" contenteditable="true" data-key="prompt.5.4.5.4A.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.4.5.4A.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.4.5.4A.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div>
+      <div class="prompt">
+        <div class="ph">
+          <span class="pid">Prompt 5.4B</span>
+          <span class="pt">Your second prompt</span>
+          <button class="copy" data-copy="5.4B">Copy</button>
+        </div>
+        <div class="body" data-prompt-body="5.4B" contenteditable="true" data-key="prompt.5.4.5.4B.body"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="prompt.5.4.5.4B.model" type="text" value="" placeholder="Claude 3.5 Sonnet…"></label>
+          <label>Result <input class="" data-key="prompt.5.4.5.4B.result" type="text" value="" placeholder="Worked / mid / kill"></label>
+        </div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Deliverables</div>
+          <div class="v"><div class="checklist"><div class="check " data-check="check.5.4.0">
+        <div class="box"></div>
+        <div class="lab">Portfolio: before/after metrics, systems built, efficiency gains documented.</div>
+        <div class="stamp">Pending</div>
+      </div><div class="check " data-check="check.5.4.1">
+        <div class="box"></div>
+        <div class="lab">2-page case study: situation inherited, systems built, measurable results.</div>
+        <div class="stamp">Pending</div>
+      </div></div></div>
+        </div>
+
+        <div class="ses-row">
+          <div class="k">Practice</div>
+          <div class="v">
+            <div style="font-size:17px; line-height:1.5; margin-bottom:14px; max-width:720px;">Write the case study from this 5-week program. Send it to one peer for sharpening.</div>
+            <textarea class="field short" data-key="practice.5.4" placeholder="What I will do this week:"></textarea>
+          </div>
+        </div>
+
+        <div class="ses-row last">
+          <div class="k">Reflection</div>
+          <div class="v">
+            <div style="font-style:italic; font-size:18px; line-height:1.5; margin-bottom:14px; color:rgba(17,17,17,0.78); max-width:720px;">What would you charge for this work next time?</div>
+            <textarea class="field medium" data-key="reflect.5.4" placeholder="Answer it."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <section class="capstone" id="cap05">
+      <div class="ttl">Week 05 · Capstone</div>
+      <h2>What you walk out <span class="accent">with.</span></h2>
+      <p class="promise">A portable operator playbook (20+ templates, diagnostic framework, implementation toolkit, portfolio) ready to deploy in any organization.</p>
+
+      <div class="inv-head">
+        <span>#</span>
+        <span>Artifact</span>
+        <span>Where it lives</span>
+      </div>
+      <div class="inv-row">
+        <span class="n">01</span>
+        <input data-key="inv.05.0.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.05.0.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">02</span>
+        <input data-key="inv.05.1.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.05.1.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">03</span>
+        <input data-key="inv.05.2.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.05.2.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">04</span>
+        <input data-key="inv.05.3.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.05.3.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">05</span>
+        <input data-key="inv.05.4.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.05.4.where" type="text" placeholder="Where it lives" value="">
+      </div><div class="inv-row">
+        <span class="n">06</span>
+        <input data-key="inv.05.5.artifact" type="text" placeholder="Artifact" value="">
+        <input data-key="inv.05.5.where" type="text" placeholder="Where it lives" value="">
+      </div>
+
+      <div class="end-q">
+        <span class="q">What system did I install this week<br>that I will still be using in six months?</span>
+        <textarea class="field medium" data-key="cap.05.q1" placeholder="Be specific."></textarea>
+      </div>
+      <div class="end-q">
+        <span class="q">What did I underestimate?</span>
+        <textarea class="field medium" data-key="cap.05.q2" placeholder="Be honest."></textarea>
+      </div>
+    </section>
+      
+      <section class="appendix" id="apA">
+        <div class="ah">
+          <div class="id">
+            <span>Appendix</span>
+            <span class="ax">A</span>
+          </div>
+          <div class="right">
+            <h2>Master prompt library</h2>
+            <p class="lede">Your portable prompt set. As you finish each session, copy your best working prompt here. By the end of the cohort you will have a curated set you can carry across companies.</p>
+          </div>
+        </div>
+        <div class="lib-grid"><div class="prompt">
+        <div class="ph">
+          <span class="pid">01</span>
+          <span class="pt">Process extraction</span>
+          <button class="copy" data-copy-target="lib.0">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.0.body" data-prompt-body="lib.0"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.0.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">02</span>
+          <span class="pt">SOP generation</span>
+          <button class="copy" data-copy-target="lib.1">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.1.body" data-prompt-body="lib.1"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.1.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">03</span>
+          <span class="pt">Process optimization</span>
+          <button class="copy" data-copy-target="lib.2">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.2.body" data-prompt-body="lib.2"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.2.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">04</span>
+          <span class="pt">Drift detection</span>
+          <button class="copy" data-copy-target="lib.3">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.3.body" data-prompt-body="lib.3"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.3.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">05</span>
+          <span class="pt">Status updates</span>
+          <button class="copy" data-copy-target="lib.4">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.4.body" data-prompt-body="lib.4"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.4.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">06</span>
+          <span class="pt">Meeting recap</span>
+          <button class="copy" data-copy-target="lib.5">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.5.body" data-prompt-body="lib.5"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.5.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">07</span>
+          <span class="pt">Handoff</span>
+          <button class="copy" data-copy-target="lib.6">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.6.body" data-prompt-body="lib.6"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.6.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">08</span>
+          <span class="pt">Stakeholder matrix</span>
+          <button class="copy" data-copy-target="lib.7">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.7.body" data-prompt-body="lib.7"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.7.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">09</span>
+          <span class="pt">Automation design</span>
+          <button class="copy" data-copy-target="lib.8">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.8.body" data-prompt-body="lib.8"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.8.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">10</span>
+          <span class="pt">AI-in-the-loop</span>
+          <button class="copy" data-copy-target="lib.9">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.9.body" data-prompt-body="lib.9"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.9.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">11</span>
+          <span class="pt">Scorecard</span>
+          <button class="copy" data-copy-target="lib.10">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.10.body" data-prompt-body="lib.10"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.10.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div><div class="prompt">
+        <div class="ph">
+          <span class="pid">12</span>
+          <span class="pt">Executive brief</span>
+          <button class="copy" data-copy-target="lib.11">Copy</button>
+        </div>
+        <div class="body" contenteditable="true" data-key="lib.11.body" data-prompt-body="lib.11"></div>
+        <div class="meta">
+          <label>Use / model <input class="" data-key="lib.11.model" type="text" value="" placeholder="—"></label>
+        </div>
+      </div></div>
+      </section>
+      <section class="appendix" id="apB">
+        <div class="ah">
+          <div class="id">
+            <span>Appendix</span>
+            <span class="ax">B</span>
+          </div>
+          <div class="right">
+            <h2>Tool stack</h2>
+            <p class="lede">What you ran on. Document the actual tools you settled on. Future-you and your replacement will both want this.</p>
+          </div>
+        </div>
+        <div class="stack-table"><div class="stack-row head"><div class="k">Layer</div><div class="tool">Tool</div><div class="use">Use case</div></div>
+      <div class="stack-row">
+        <div class="k">AI / Drafting</div>
+        <div><input data-key="stack.0.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.0.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Transcription</div>
+        <div><input data-key="stack.1.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.1.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Documentation</div>
+        <div><input data-key="stack.2.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.2.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Project / Tasks</div>
+        <div><input data-key="stack.3.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.3.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Automation</div>
+        <div><input data-key="stack.4.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.4.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Data / Sheets</div>
+        <div><input data-key="stack.5.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.5.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Communication</div>
+        <div><input data-key="stack.6.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.6.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Monitoring / Alerts</div>
+        <div><input data-key="stack.7.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.7.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Reporting</div>
+        <div><input data-key="stack.8.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.8.use" type="text" placeholder="—" value=""></div>
+      </div>
+      <div class="stack-row">
+        <div class="k">Other</div>
+        <div><input data-key="stack.9.tool" type="text" placeholder="—" value=""></div>
+        <div><input data-key="stack.9.use" type="text" placeholder="—" value=""></div>
+      </div></div>
+      </section>
+      <section class="appendix" id="apC">
+        <div class="ah">
+          <div class="id">
+            <span>Appendix</span>
+            <span class="ax">C</span>
+          </div>
+          <div class="right">
+            <h2>Operational diagnostic</h2>
+            <p class="lede">Score any operation in 60 minutes. Use this on your own, on a client's, or on a company you're thinking about joining. Score 1–5. Five is bulletproof. One is dangerous. Below three is the priority.</p>
+          </div>
+        </div>
+        <div class="gap-row">
+        <div class="left">
+          <h4 class="k">Visibility</h4>
+          <p class="q">Can leadership see what is actually happening across functions in real time, without manual rollups?</p>
+          <textarea class="field" data-key="diag.0.evidence" placeholder="Evidence"></textarea>
+        </div>
+        <div class="right">
+          <span class="lab">Score · / 5</span>
+          <div class="score"><button data-score="diag.0.score" data-n="1" class="">1</button><button data-score="diag.0.score" data-n="2" class="">2</button><button data-score="diag.0.score" data-n="3" class="">3</button><button data-score="diag.0.score" data-n="4" class="">4</button><button data-score="diag.0.score" data-n="5" class="">5</button></div>
+        </div>
+      </div><div class="gap-row">
+        <div class="left">
+          <h4 class="k">Accountability</h4>
+          <p class="q">When a metric goes red, is it obvious who owns the response, and does the response actually happen?</p>
+          <textarea class="field" data-key="diag.1.evidence" placeholder="Evidence"></textarea>
+        </div>
+        <div class="right">
+          <span class="lab">Score · / 5</span>
+          <div class="score"><button data-score="diag.1.score" data-n="1" class="">1</button><button data-score="diag.1.score" data-n="2" class="">2</button><button data-score="diag.1.score" data-n="3" class="">3</button><button data-score="diag.1.score" data-n="4" class="">4</button><button data-score="diag.1.score" data-n="5" class="">5</button></div>
+        </div>
+      </div><div class="gap-row">
+        <div class="left">
+          <h4 class="k">Capacity</h4>
+          <p class="q">Do you know who is over-allocated and where the next bottleneck will appear, before it appears?</p>
+          <textarea class="field" data-key="diag.2.evidence" placeholder="Evidence"></textarea>
+        </div>
+        <div class="right">
+          <span class="lab">Score · / 5</span>
+          <div class="score"><button data-score="diag.2.score" data-n="1" class="">1</button><button data-score="diag.2.score" data-n="2" class="">2</button><button data-score="diag.2.score" data-n="3" class="">3</button><button data-score="diag.2.score" data-n="4" class="">4</button><button data-score="diag.2.score" data-n="5" class="">5</button></div>
+        </div>
+      </div><div class="gap-row">
+        <div class="left">
+          <h4 class="k">Documentation</h4>
+          <p class="q">If a key person left tomorrow, would the work continue, or would three weeks of institutional knowledge walk out the door?</p>
+          <textarea class="field" data-key="diag.3.evidence" placeholder="Evidence"></textarea>
+        </div>
+        <div class="right">
+          <span class="lab">Score · / 5</span>
+          <div class="score"><button data-score="diag.3.score" data-n="1" class="">1</button><button data-score="diag.3.score" data-n="2" class="">2</button><button data-score="diag.3.score" data-n="3" class="">3</button><button data-score="diag.3.score" data-n="4" class="">4</button><button data-score="diag.3.score" data-n="5" class="">5</button></div>
+        </div>
+      </div>
+      <div style="margin-top:48px; padding-top:32px; border-top:2px solid var(--ink); display:grid; grid-template-columns: 240px 1fr; gap:32px;">
+        <div>
+          <div class="lab" style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute-paper); margin-bottom:8px;">The single biggest leverage point</div>
+          <div style="font-size:16px; line-height:1.5; color:rgba(17,17,17,0.7); font-style:italic; max-width:240px;">Rarely the lowest-scoring gap. The one where a small change creates the most downstream effect.</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <label class="lab" style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute-paper);">My pick</label>
+          <input class="" data-key="diag.pick" type="text" value="" placeholder="Visibility / Accountability / Capacity / Documentation">
+          <label class="lab" style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute-paper);">Why</label>
+          <textarea class="field medium" data-key="diag.why" placeholder="Make the case."></textarea>
+        </div>
+      </div>
+      </section>
+      <section class="appendix" id="apD">
+        <div class="ah">
+          <div class="id">
+            <span>Appendix</span>
+            <span class="ax">D</span>
+          </div>
+          <div class="right">
+            <h2>Portfolio</h2>
+            <p class="lede">The case for you. Point at this when someone asks what you actually did. Update it after every engagement for the rest of your career.</p>
+          </div>
+        </div>
+        
+      <div class="port-grid">
+        <div><span class="k">Operation</span><input data-key="port.op" type="text" placeholder="—" value=""></div>
+        <div><span class="k">Role</span><input data-key="port.role" type="text" placeholder="—" value=""></div>
+        <div><span class="k">Duration</span><input data-key="port.dur" type="text" placeholder="—" value=""></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px 0; border-top:1px solid var(--rule-thin);">
+        <div class="lab" style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute-paper); padding-top:14px;">Situation inherited</div>
+        <textarea class="field medium" data-key="port.sit" placeholder="What you walked into."></textarea>
+      </div>
+      <div style="display:grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px 0; border-top:1px solid var(--rule-thin);">
+        <div class="lab" style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute-paper); padding-top:14px;">Systems built</div>
+        <textarea class="field medium" data-key="port.systems" placeholder="What you installed."></textarea>
+      </div>
+
+      <div style="margin: 32px 0 24px;">
+        <div class="lab" style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute-paper); margin-bottom:14px;">Measurable results</div>
+        <div class="ba-grid">
+          <div class="col">
+            <div class="h"><span class="tag before">Before</span><span>—</span></div>
+            <textarea class="field" data-key="port.before"></textarea>
+          </div>
+          <div class="col">
+            <div class="h"><span class="tag after">After</span><span>—</span></div>
+            <textarea class="field" data-key="port.after"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 24px 0; border-top:1px solid var(--rule-thin);">
+        <div class="lab" style="font-family:var(--mono); font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--mute-paper); padding-top:14px;">Two-line summary</div>
+        <textarea class="field short" data-key="port.summary" placeholder="If someone asks what you did in one breath, this is the answer."></textarea>
+      </div>
+      </section>
+      
+    <footer class="colophon">
+      <p class="closing">You did the work. <span class="accent">Now go run something.</span></p>
+      <div class="row">
+        <span>Operator's Playbook · Edition 1.32 · Cohort 01</span>
+        <span>TVGG · Mansfield, TX</span>
+        <span>End of book</span>
+      </div>
+      <div class="row">
+        <span>Set in Inter Tight &amp; JetBrains Mono.</span>
+        <span>Printed on warm white.</span>
+        <span>2026 / 04</span>
+      </div>
+    </footer>
+    </main></div>
+      <button class="reset-btn" id="resetBtn" title="Clear all answers">Reset workbook</button></body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>
