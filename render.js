@@ -448,7 +448,9 @@
       ${data.appendices.map(renderAppendix).join('')}
       ${renderColophon()}
     </main>`;
-    document.body.innerHTML = `<div class="shell">${sidebar}${main}</div>
+    document.body.innerHTML = `<button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><span class="bars"><i></i></span></button>
+      <div class="nav-scrim" id="navScrim"></div>
+      <div class="shell">${sidebar}${main}</div>
       <div class="action-bar" id="actionBar">
         <button class="act" id="savePdfBtn" title="Save your filled-in playbook as a PDF">
           <span class="ic">↓</span><span class="lab">Save PDF</span>
@@ -484,6 +486,21 @@
 
     // checklist clicks
     document.body.addEventListener('click', (e) => {
+      // mobile nav toggle: open/close drawer
+      if (e.target.closest('#navToggle')) {
+        document.body.classList.toggle('nav-open');
+        return;
+      }
+      // tap scrim or any sidebar link to close drawer
+      if (e.target.closest('#navScrim')) {
+        document.body.classList.remove('nav-open');
+        return;
+      }
+      if (e.target.closest('nav.side a') && document.body.classList.contains('nav-open')) {
+        document.body.classList.remove('nav-open');
+        // let the anchor jump happen normally
+      }
+
       const c = e.target.closest('.check');
       if (c) {
         const key = c.dataset.check;

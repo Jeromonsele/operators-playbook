@@ -2,7 +2,7 @@
    layered on top of system/minimalist-swiss.css */
 
 :root {
-  --pad-page: 56px;
+  --pad-page: clamp(20px, 5vw, 56px);
   --rule-thin: rgba(17,17,17,0.14);
   --rule-mid:  rgba(17,17,17,0.32);
   --warm:      #F2F0EB;
@@ -427,6 +427,177 @@ footer.colophon .accent { color: var(--accent); }
   .program-row .promise, .program-row .arrow { display: none; }
   section.week .ses-list { grid-template-columns: 1fr; }
   .lib-grid, .ba-grid { grid-template-columns: 1fr; }
+}
+
+/* ───────── mobile (≤768px) ───────── */
+/* hamburger button — always rendered, only visible at mobile widths */
+.nav-toggle {
+  display: none;
+  position: fixed; top: 12px; left: 12px;
+  width: 44px; height: 44px;
+  background: var(--warm); color: var(--ink);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  z-index: 70;
+  align-items: center; justify-content: center;
+  padding: 0;
+  font: inherit;
+}
+.nav-toggle .bars { display: inline-block; width: 18px; height: 12px; position: relative; }
+.nav-toggle .bars::before, .nav-toggle .bars::after, .nav-toggle .bars i {
+  content: ""; position: absolute; left: 0; right: 0; height: 1.5px; background: var(--ink);
+  transition: transform .2s ease, opacity .15s ease;
+}
+.nav-toggle .bars::before { top: 0; }
+.nav-toggle .bars i { top: 50%; transform: translateY(-50%); display: block; }
+.nav-toggle .bars::after  { bottom: 0; }
+body.nav-open .nav-toggle .bars::before { transform: translateY(5px) rotate(45deg); }
+body.nav-open .nav-toggle .bars::after  { transform: translateY(-5px) rotate(-45deg); }
+body.nav-open .nav-toggle .bars i { opacity: 0; }
+.nav-scrim {
+  display: none;
+  position: fixed; inset: 0; background: rgba(17,17,17,0.4); z-index: 65;
+}
+body.nav-open .nav-scrim { display: block; }
+
+@media (max-width: 768px) {
+  /* show hamburger, account for iOS notch */
+  .nav-toggle { display: inline-flex; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); }
+
+  /* sidebar becomes off-canvas drawer */
+  .shell { grid-template-columns: 1fr; }
+  nav.side {
+    position: fixed; top: 0; left: 0;
+    width: min(86vw, 340px); height: 100vh; height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform .26s ease;
+    overflow-y: auto;
+    z-index: 66;
+    border-right: 1px solid var(--ink);
+    border-bottom: 0;
+    padding: 64px 20px 24px;
+    box-shadow: 0 0 30px rgba(17,17,17,0.18);
+  }
+  body.nav-open nav.side { transform: translateX(0); }
+  /* tap any link in the drawer to close — handled in render.js */
+
+  /* fluid display type so headlines never overflow */
+  section.hero { padding: 64px var(--pad-page) 56px; }
+  section.hero .top { margin-bottom: 36px; flex-wrap: wrap; gap: 6px; }
+  section.hero h1 { font-size: clamp(56px, 16vw, 120px); line-height: 0.9; }
+  section.hero h1 .small { font-size: 12px; margin-bottom: 12px; }
+  section.hero .lede { margin-top: 24px; font-size: 17px; line-height: 1.45; }
+  section.hero .meta-grid { grid-template-columns: 1fr; margin-top: 36px; }
+  section.hero .meta-grid > div { padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--rule-thin); }
+  section.hero .meta-grid > div:last-child { border-bottom: 0; }
+  section.hero .meta-grid .v, section.hero .meta-grid input { font-size: 19px; }
+
+  /* generic blocks */
+  section.block, section.session, section.appendix, section.capstone { padding: 48px var(--pad-page) 48px; }
+  section.week { padding: 56px var(--pad-page) 32px; }
+  .section-head { flex-direction: column; gap: 8px; align-items: flex-start; padding-bottom: 16px; margin-bottom: 28px; }
+  .section-head h2 { font-size: clamp(30px, 8vw, 44px); }
+
+  /* rules grid → stacked */
+  .rules-grid { grid-template-columns: 1fr; border-top: 1px solid var(--rule-thin); }
+  .rules-grid .rule { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--rule-thin); }
+  .rules-grid .rule:last-child { border-bottom: 0; }
+  .rules-grid .rule .b { font-size: 20px; }
+
+  /* program rows */
+  .program-row { grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 0 20px; }
+  .program-row .wk { font-size: 40px; }
+  .program-row .body .cap { font-size: 20px; }
+
+  /* week head */
+  section.week .head { gap: 20px; padding-bottom: 22px; align-items: start; }
+  section.week .head .num { font-size: clamp(96px, 22vw, 140px); }
+  section.week .head .ttl { font-size: clamp(28px, 8vw, 44px); }
+  section.week .head .promise { font-size: 17px; line-height: 1.45; }
+
+  /* session head */
+  .ses-head { gap: 8px; padding-bottom: 18px; margin-bottom: 24px; }
+  .ses-head .num { font-size: clamp(64px, 18vw, 96px); }
+  .ses-head h3 { font-size: clamp(28px, 7vw, 40px); }
+  .ses-head .meta { font-size: 10px; gap: 12px; flex-wrap: wrap; }
+
+  /* session rows: label above value */
+  .ses-row .k, .ses-row .v { padding: 22px 0; }
+  .ses-row .k { padding-bottom: 6px; font-size: 10px; }
+  .ses-grid .ses-row + .ses-row .k { padding-top: 22px; }
+  .intent { font-size: 18px; }
+  .intent em { font-size: 15px; }
+
+  /* prompt cards: full height, stacked meta, wrapping header */
+  .prompt .ph { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
+  .prompt .ph .copy { justify-self: start; padding: 7px 14px; }
+  .prompt .body { max-height: none; overflow: visible; padding: 14px 16px; font-size: 13px; line-height: 1.55; }
+  .prompt .meta { flex-direction: column; gap: 10px; align-items: stretch; padding: 12px 16px; }
+  .prompt .meta label { flex-direction: column; gap: 4px; align-items: stretch; }
+  .prompt .meta input { min-width: 0; width: 100%; padding: 6px 0; font-size: 14px; }
+
+  /* checklists */
+  .check { grid-template-columns: 36px 1fr auto; padding: 14px 14px; gap: 8px; }
+  .check .lab { font-size: 15px; }
+  .check .stamp { font-size: 10px; }
+
+  /* fillable text fields — at least 16px to prevent iOS auto-zoom on focus */
+  .field { font-size: 16px; padding: 14px 14px; }
+  input[type="text"] { font-size: 16px; }
+
+  /* capstone */
+  section.capstone .ttl { font-size: 11px; }
+  section.capstone h2 { font-size: clamp(30px, 8vw, 44px); }
+  section.capstone .promise { font-size: 17px; }
+  section.capstone .inv-head { display: none; }
+  section.capstone .inv-row { grid-template-columns: 24px 1fr; gap: 12px; padding: 14px 0; }
+  section.capstone .inv-row input:nth-of-type(2) { grid-column: 2; margin-top: 6px; }
+  section.capstone .end-q { grid-template-columns: 1fr; gap: 12px; margin-top: 32px; padding-top: 24px; }
+
+  /* appendix */
+  section.appendix .ah { grid-template-columns: 1fr; gap: 12px; padding-bottom: 18px; margin-bottom: 24px; align-items: flex-start; }
+  section.appendix .ah .id .ax { font-size: 56px; }
+  section.appendix .ah .right h2 { font-size: clamp(28px, 8vw, 40px); }
+
+  /* tool stack table → stacked rows */
+  .stack-row { grid-template-columns: 1fr; }
+  .stack-row > div { border-right: 0; border-bottom: 1px solid var(--rule-thin); padding: 12px 14px; }
+  .stack-row > div:last-child { border-bottom: 0; }
+  .stack-row.head { display: none; }
+
+  /* diagnostic */
+  .gap-row { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
+  .gap-row .left .k { font-size: 22px; }
+  .gap-row .right { align-items: flex-start; }
+  .gap-row .score button { width: 40px; height: 40px; }
+
+  /* portfolio */
+  .port-grid { grid-template-columns: 1fr; }
+  .port-grid > div { border-right: 0; border-bottom: 1px solid var(--rule-thin); }
+  .port-grid > div:last-child { border-bottom: 0; }
+
+  /* colophon */
+  footer.colophon { padding: 40px var(--pad-page); padding-bottom: max(40px, env(safe-area-inset-bottom)); }
+  footer.colophon .row { flex-direction: column; gap: 8px; align-items: flex-start; }
+  footer.colophon .closing { font-size: 19px; }
+
+  /* keep the action bar above the iPhone home indicator */
+  .action-bar { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+
+  /* don't let any element shove the page wider than the viewport */
+  html, body { overflow-x: hidden; }
+}
+
+/* extra-narrow phones (≤380px) — tighten further */
+@media (max-width: 380px) {
+  section.hero h1 { font-size: 52px; }
+  .section-head h2,
+  section.week .head .ttl,
+  .ses-head h3,
+  section.capstone h2,
+  section.appendix .ah .right h2 { font-size: 26px; }
+  section.week .head .num { font-size: 84px; }
+  .ses-head .num { font-size: 56px; }
 }
 
 @media print {
