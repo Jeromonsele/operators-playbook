@@ -2,3 +2,9 @@
 node_modules/
 .vercel
 *.log
+
+.next/
+.env*
+*.tsbuildinfo
+next-env.d.ts
+public/guide-worker.js

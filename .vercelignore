@@ -2,3 +2,12 @@ uploads/
 tweaks-app.jsx
 tweaks-panel.jsx
 .DS_Store
+
+.next/
+.env*
+node_modules/
+index.html
+data.js
+render.js
+styles.css
+system/

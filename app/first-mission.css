@@ -1,0 +1,13 @@
+.first-page{width:min(90%,850px);margin:auto;padding:clamp(40px,9vh,120px) 0 130px}
+.first-page h1{font:700 clamp(40px,7vw,94px)/.98 'Inter Tight',Arial,sans-serif;letter-spacing:-.06em;margin:22px 0;overflow-wrap:anywhere}
+.first-action{background:#fffdf8;color:#181815;border-left:5px solid #c03d1e;padding:clamp(18px,3vw,38px);margin:26px 0;text-align:left}
+.first-action h2,.iq .first-action h2{font-size:clamp(28px,4vw,52px);letter-spacing:-.045em;line-height:1.04;margin:14px 0}
+.first-page p,.first-action p{max-width:58ch;font:400 18px/1.5 'Inter Tight',Arial,sans-serif;margin:18px 0}
+.first-action>div:last-child{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.first-action a,.first-page a{color:inherit;text-decoration:underline}
+.first-page button,.first-action button,a.first-link,.first-action a.first-link,.first-page a.first-link{display:inline-block;background:#171714;color:white;font:600 16px/1.4 Arial,sans-serif;padding:15px 20px;border:1px solid #171714;cursor:pointer;text-decoration:none}
+.first-page button:disabled{opacity:.45;cursor:default}
+.first-page button.first-secondary{background:transparent;color:inherit}
+.first-page textarea{display:block;box-sizing:border-box;width:100%;background:white;color:#151515;font:16px/1.5 Arial,sans-serif;padding:15px;margin:10px 0 20px;border:1px solid #777}
+.op-sidebar nav summary{cursor:pointer;font:13px/1.6 var(--mono);padding:10px 0}
+.op-sidebar nav details>div{padding-left:15px}
